@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fernleaf Credit - Personal Loan Application</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#f3f6f2;color:#1d2a1f}
+header{background:#2f6b3a;color:#fff;padding:14px 20px;font-weight:600}
+main{max-width:560px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 1px 4px #0002}
+label{display:block;margin-top:14px;font-weight:600}
+input,select{width:100%;box-sizing:border-box;padding:10px;font-size:16px;margin-top:4px;border:1px solid #aab;border-radius:6px}
+input[type=checkbox]{width:auto}
+.err{color:#b00020;font-size:14px;margin-top:4px}
+.bad{border-color:#b00020}
+button{margin-top:18px;padding:12px 18px;font-size:16px;border:0;border-radius:6px;background:#2f6b3a;color:#fff;cursor:pointer}
+button.sec{background:#ddd;color:#222;margin-right:8px}
+.prog{height:6px;background:#e3e9e3;border-radius:3px;margin-bottom:12px}.prog div{height:6px;background:#2f6b3a;border-radius:3px}
+.cost{background:#eef5ee;padding:12px;border-radius:8px;margin-top:14px}
+.banner{background:#fff8d6;padding:10px;border-radius:6px;margin-bottom:10px}
+</style></head><body>
+<header>Fernleaf Credit</header>
+<main id="app"></main>
+<script>
+const KEY='fernleaf_app_v1';
+const STEPS=['Your loan','About you','Employment & income','Review & submit'];
+const TERMS=[12,24,36,48,60];
+let s={step:0,amount:5000,term:36,name:'',dob:'',email:'',phone:'',empStatus:'',employer:'',income:'',housing:'',consent:false};
+let resumed=false,errs={};
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.step!==undefined){s=Object.assign(s,v);resumed=true}}catch(e){}
+const save=()=>localStorage.setItem(KEY,JSON.stringify(s));
+const APR=()=>s.amount<=5000?11.99:s.amount<=20000?9.99:8.99;
+function cost(){const r=APR()/1200,n=s.term,p=s.amount;const m=p*r/(1-Math.pow(1+r,-n));return{m,total:m*n,interest:m*n-p}}
+const $=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function age(d){const b=new Date(d),t=new Date();let a=t.getFullYear()-b.getFullYear();if(t<new Date(t.getFullYear(),b.getMonth(),b.getDate()))a--;return a}
+function validate(st){const e={};
+ if(st===0){const a=Number(s.amount);if(!a)e.amount='Enter an amount.';else if(a<1000)e.amount='Minimum loan is $1,000.';else if(a>50000)e.amount='Maximum loan is $50,000.';else if(a%100)e.amount='Enter a whole number of hundreds (e.g. 5,200).';}
+ if(st===1){if(s.name.trim().split(/\s+/).length<2)e.name='Enter your first and last name.';
+  if(!s.dob)e.dob='Enter your date of birth.';else{const a=age(s.dob);if(isNaN(a)||a>120)e.dob='Enter a valid date.';else if(a<18)e.dob='You must be 18 or over to apply.'}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.email))e.email='Enter a valid email, like name@example.com.';
+  if(s.phone.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'').length!==10)e.phone='Enter a 10-digit US phone number.';}
+ if(st===2){if(!s.empStatus)e.empStatus='Choose your employment status.';
+  if(['Full-time','Part-time','Self-employed'].includes(s.empStatus)&&!s.employer.trim())e.employer='Enter your employer or business name.';
+  const i=Number(s.income);if(s.income===''||isNaN(i))e.income='Enter your annual income.';else if(i<0)e.income='Income cannot be negative.';else if(i>10000000)e.income='Enter an amount under $10,000,000.';
+  if(!s.housing)e.housing='Choose your housing status.';}
+ if(st===3){if(!s.consent)e.consent='You must agree to the credit check to submit.'}
+ return e}
+const f=(id,label,type,extra='')=>`<label for="${id}">${label}</label><input id="${id}" type="${type}" value="${String(s[id]).replace(/"/g,'&quot;')}" class="${errs[id]?'bad':''}" ${extra}>${errs[id]?`<div class="err">${errs[id]}</div>`:''}`;
+const sel=(id,label,opts)=>`<label for="${id}">${label}</label><select id="${id}" class="${errs[id]?'bad':''}"><option value="">Select...</option>${opts.map(o=>`<option ${s[id]==o?'selected':''}>${o}</option>`).join('')}</select>${errs[id]?`<div class="err">${errs[id]}</div>`:''}`;
+function costBox(){if(validate(0).amount)return'<div class="cost">Enter a valid amount to see your cost.</div>';const c=cost();return`<div class="cost"><b>Estimated cost</b><br>APR ${APR()}% fixed<br>Monthly payment: <b>${$(c.m)}</b><br>Total interest: ${$(c.interest)}<br>Total repaid: ${$(c.total)}<br><small>Estimate only. Your final rate depends on the credit check. No fees.</small></div>`}
+function render(){const A=document.getElementById('app');
+ if(s.step===4)return result(A);
+ let h=resumed?'<div class="banner">Welcome back - we saved your progress. <a href="#" id="restart">Start over</a></div>':'';
+ h+=`<div>Step ${s.step+1} of 4: <b>${STEPS[s.step]}</b></div><div class="prog"><div style="width:${(s.step+1)*25}%"></div></div>`;
+ if(s.step===0){h+=f('amount','How much do you want to borrow? ($1,000 - $50,000)','number','min="1000" max="50000" step="100" inputmode="numeric"');
+  h+=`<label for="term">Repayment term</label><select id="term">${TERMS.map(t=>`<option value="${t}" ${s.term==t?'selected':''}>${t} months</option>`).join('')}</select><div id="cb">${costBox()}</div>`}
+ if(s.step===1){h+=f('name','Full name','text','autocomplete="name"')+f('dob','Date of birth','date','autocomplete="bday"')+f('email','Email','email','autocomplete="email"')+f('phone','Phone','tel','autocomplete="tel" placeholder="(555) 555-0123"')}
+ if(s.step===2){h+=sel('empStatus','Employment status',['Full-time','Part-time','Self-employed','Retired','Student','Unemployed']);
+  if(['Full-time','Part-time','Self-employed'].includes(s.empStatus))h+=f('employer','Employer or business name','text');
+  h+=f('income','Annual income before tax (USD)','number','min="0" inputmode="numeric"')+sel('housing','Housing',['Rent','Own with mortgage','Own outright','Live with family'])}
+ if(s.step===3){h+=`<p><b>Loan:</b> ${$(Number(s.amount))} over ${s.term} months</p>${costBox()}<p><b>Name:</b> ${esc(s.name)}<br><b>DOB:</b> ${s.dob}<br><b>Email:</b> ${esc(s.email)}<br><b>Phone:</b> ${esc(s.phone)}<br><b>Employment:</b> ${s.empStatus}${s.employer?' at '+esc(s.employer):''}<br><b>Income:</b> ${$(Number(s.income))}/yr<br><b>Housing:</b> ${s.housing}</p>
+ <label><input type="checkbox" id="consent" ${s.consent?'checked':''}> I agree that Fernleaf Credit may perform a credit check to assess this application.</label>${errs.consent?`<div class="err">${errs.consent}</div>`:''}`}
+ h+=`<div>${s.step>0?'<button class="sec" id="back">Back</button>':''}<button id="next">${s.step===3?'Submit application':'Continue'}</button></div>`;
+ A.innerHTML=h;
+ A.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',()=>{s[el.id]=el.type==='checkbox'?el.checked:el.value;save();if(errs[el.id]){delete errs[el.id]}
+  if(el.id==='empStatus')render();if(el.id==='amount'||el.id==='term'){const cb=document.getElementById('cb');if(cb)cb.innerHTML=costBox()}}));
+ const r=document.getElementById('restart');if(r)r.onclick=e=>{e.preventDefault();localStorage.removeItem(KEY);location.reload()};
+ const b=document.getElementById('back');if(b)b.onclick=()=>{errs={};s.step--;save();render()};
+ document.getElementById('next').onclick=()=>{errs=validate(s.step);if(Object.keys(errs).length){render();const x=document.querySelector('.bad,.err');x&&x.scrollIntoView({block:'center'});return}
+  if(s.step===3){submit();return}s.step++;save();render();scrollTo(0,0)}}
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function submit(){const A=document.getElementById('app');A.innerHTML='<p>Submitting your application...</p>';
+ setTimeout(()=>{const inc=Number(s.income),c=cost();const dti=c.m*12/Math.max(inc,1);
+  s.outcome=inc<12000||dti>0.4?'declined':dti>0.25?'review':'approved';s.ref='FL-'+Math.floor(100000+Math.random()*900000);s.step=4;localStorage.removeItem(KEY);render()},1200)}
+function result(A){const c=cost();const m={approved:`<h2>You're approved!</h2><p>${$(Number(s.amount))} over ${s.term} months at ${APR()}% APR. Monthly payment ${$(c.m)}. We've emailed ${esc(s.email)} with next steps.</p>`,
+ review:`<h2>Your application is under review</h2><p>A loan officer will contact you at ${esc(s.email)} within 2 business days.</p>`,
+ declined:`<h2>We can't approve this application</h2><p>Based on the income you provided, we can't offer this loan right now. We'll email ${esc(s.email)} an explanation within 30 days.</p>`}[s.outcome];
+ A.innerHTML=m+`<p>Reference: <b>${s.ref}</b></p><button id="again">Start a new application</button>`;document.getElementById('again').onclick=()=>location.reload()}
+render();
+</script></body></html>

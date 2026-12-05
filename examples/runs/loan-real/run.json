@@ -1,0 +1,15 @@
+{
+  "id": "20261205-234129-76ed79b2",
+  "specHash": "76ed79b2ee482b44cb0390084f31b6aaa830b05c8fe6596b0944883feaf98c40",
+  "specName": "loan-application.md",
+  "n": 5,
+  "provenance": "5 independent Claude Code subagent builds (one model family), each given only the PRD and the output contract.",
+  "agents": [
+    "Claude Code subagent",
+    "Claude Code subagent",
+    "Claude Code subagent",
+    "Claude Code subagent",
+    "Claude Code subagent"
+  ],
+  "createdAt": "2026-12-05T23:41:29.902Z"
+}

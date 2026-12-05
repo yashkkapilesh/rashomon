@@ -4,7 +4,7 @@ Gives one PRD to several AI coding agents, then shows product managers every dec
 
 [![CI](https://github.com/yashkkapilesh/rashomon/actions/workflows/ci.yml/badge.svg)](https://github.com/yashkkapilesh/rashomon/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-111111)](LICENSE) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-111111)](CONTRIBUTING.md)
 
-![Share card: Spec Entropy 85 of 100, five builds split on 17 of 21 decisions](examples/runs/loan-v1/card.svg)
+![Share card from a real run: Spec Entropy 58 of 100, five builds split on 26 of 44 decisions](examples/runs/loan-real/card.svg)
 
 ![The HTML report: the finding, Spec Entropy, the five builds side by side and where their answers differ](docs/report.png)
 
@@ -63,9 +63,22 @@ Spec Entropy 85 -> 11 (consistent). 2 of 9 decisions still diverge.
 
 In the fixture, the same plausible applicant ($15,000, $72,000 income) is approved by two builds, declined by one and told "decision by email" by two, because the PRD says only "the applicant sees the outcome". Full outputs: [`examples/runs/loan-v1/`](examples/runs/loan-v1) ([report.md](examples/runs/loan-v1/report.md), [forks.json](examples/runs/loan-v1/forks.json), [patch.md](examples/runs/loan-v1/patch.md)) and the pinned rerun in [`examples/runs/loan-v2/`](examples/runs/loan-v2).
 
+## A real run
+
+[`examples/runs/loan-real/`](examples/runs/loan-real) is a real run, made with the `/rashomon` skill path: **5 independent Claude Code subagent builds (one model family)**. Each subagent was given only `PROMPT.md` (the output contract plus the Fernleaf Credit PRD) and could not see the other builds. Nothing in the folder was edited by hand; the report was produced by `rashomon report`.
+
+```
+Spec Entropy 58/100 divergent. 26 of 44 decisions diverged, 11 left to defaults.
+F1    Consent wording?                               2/1/1/1   high   L27
+F2    What APR is shown?                             2/1/1/1   high   L32
+F5    How is outcome decided?                        2/2/1     high   L29
+```
+
+Even within one model family, five builds picked four different APR ranges and three different rules for deciding the loan, from the same paragraph. Builds from different model families usually disagree more (see Limitations); that needs API keys and `rashomon run`.
+
 ## How the demo was produced
 
-Honestly: **the bundled runs are an illustrative fixture.** The five builds per run were specified by hand and written by [`scripts/make-fixture.js`](scripts/make-fixture.js) against the fictional Fernleaf Credit PRD ([`examples/loan-application.md`](examples/loan-application.md), and the pinned [`loan-application.v2.md`](examples/loan-application.v2.md)). They are not outputs of any model. Each one is a working single-file prototype whose behaviour matches its `assumptions.json`, and the probe results (`probes.json`) and screenshots were produced by actually running rashomon's Playwright sandbox against them. The fixture exists so the demo runs offline with no keys; it shows the method, not a measurement of any model.
+Honestly: **`rashomon demo` uses an illustrative fixture** (`loan-v1` and `loan-v2`), so it can show a before/after offline; the real run above is separate. The five builds per run were specified by hand and written by [`scripts/make-fixture.js`](scripts/make-fixture.js) against the fictional Fernleaf Credit PRD ([`examples/loan-application.md`](examples/loan-application.md), and the pinned [`loan-application.v2.md`](examples/loan-application.v2.md)). They are not outputs of any model. Each one is a working single-file prototype whose behaviour matches its `assumptions.json`, and the probe results (`probes.json`) and screenshots were produced by actually running rashomon's Playwright sandbox against them. The fixture exists so the demo runs offline with no keys; it shows the method, not a measurement of any model.
 
 Real runs come from two places:
 

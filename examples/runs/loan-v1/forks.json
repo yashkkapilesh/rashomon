@@ -216,7 +216,7 @@
     },
     {
       "id": "F3",
-      "key": "decision.rule",
+      "key": "decision",
       "question": "What rule decides approval?",
       "category": "behavior",
       "severity": "high",
@@ -263,7 +263,7 @@
     },
     {
       "id": "F4",
-      "key": "amount.loan.maximum",
+      "key": "amount.maximum",
       "question": "What is the largest amount a user can request?",
       "category": "validation",
       "severity": "high",
@@ -414,7 +414,7 @@
     },
     {
       "id": "F7",
-      "key": "amount.loan.minimum",
+      "key": "amount.minimum",
       "question": "What is the smallest amount a user can request?",
       "category": "validation",
       "severity": "high",
@@ -460,7 +460,7 @@
     },
     {
       "id": "F8",
-      "key": "loan.option.term",
+      "key": "option.term",
       "question": "Which repayment terms are offered?",
       "category": "data",
       "severity": "medium",
@@ -552,7 +552,7 @@
     },
     {
       "id": "F10",
-      "key": "form.layout",
+      "key": "layout",
       "question": "Is the form one page or several steps?",
       "category": "flow",
       "severity": "medium",
@@ -799,7 +799,7 @@
     },
     {
       "id": "F16",
-      "key": "loan.option.purpose",
+      "key": "option.purpose",
       "question": "Which loan purposes can be chosen?",
       "category": "data",
       "severity": "low",

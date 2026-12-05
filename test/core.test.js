@@ -57,7 +57,7 @@ test('cluster never puts two assumptions from one build in a fork', () => {
 test('cluster uses judge aliases', () => {
   const builds = [b('b1', [a('co.applicant', 'no')]), b('b2', [a('joint.loan', 'yes')])];
   assert.equal(clusterForks(builds).length, 2);
-  const f = clusterForks(builds, { aliases: { 'applicant.co': 'joint', 'joint.loan': 'joint' } });
+  const f = clusterForks(builds, { aliases: { 'applicant.co': 'joint', 'joint': 'joint' } });
   assert.equal(f.length, 1);
   assert.equal(f[0].diverged, true);
 });
@@ -174,4 +174,13 @@ test('classifyFirstScreen', () => {
   assert.equal(classifyFirstScreen(9), 'single-form');
   assert.equal(classifyFirstScreen(3), 'short-step');
   assert.equal(classifyFirstScreen(0), 'intro-screen');
+});
+test('cluster ignores namespace words in keys', () => {
+  const f = clusterForks([b('b1', [a('pricing.apr', '9.9')]), b('b2', [a('cost.apr', '8.99')]), b('b3', [a('loan.apr.table', '8.99')])]);
+  assert.equal(f.length, 1);
+  assert.equal(f[0].addressed, 3);
+});
+test('cluster joins keys that share a PRD line and question', () => {
+  const f = clusterForks([b('b1', [a('apr.shown', 'range', { prdLine: 32, question: 'What APR range is shown?' })]), b('b2', [a('rate.display', 'fixed', { prdLine: 32, question: 'What APR range is shown to users?' })])]);
+  assert.equal(f.length, 1);
 });

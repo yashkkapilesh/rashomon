@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fernleaf Credit - Personal Loan Application</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#f3f6f2;margin:0;color:#1d2b1f}
+header{background:#2f6b3a;color:#fff;padding:14px 20px;font-weight:600}
+main{max-width:560px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 1px 4px #0002}
+.steps{display:flex;gap:4px;margin-bottom:16px}.steps div{flex:1;height:6px;background:#dde5dc;border-radius:3px}.steps .on{background:#2f6b3a}
+label{display:block;margin:12px 0 4px;font-weight:600}input,select{width:100%;padding:10px;font-size:16px;box-sizing:border-box;border:1px solid #9aa89b;border-radius:6px}
+.err{color:#b3261e;font-size:14px;margin-top:4px}.bad{border-color:#b3261e}
+button{padding:12px 18px;font-size:16px;border:0;border-radius:6px;background:#2f6b3a;color:#fff;cursor:pointer}button.sec{background:#dde5dc;color:#1d2b1f}
+.nav{display:flex;justify-content:space-between;margin-top:20px}.cost{background:#eef5ec;padding:12px;border-radius:8px;margin-top:14px}
+.chk{display:flex;gap:8px;align-items:flex-start}.chk input{width:auto;margin-top:4px}.note{font-size:13px;color:#566}
+</style></head><body>
+<header>Fernleaf Credit</header>
+<main id="app"></main>
+<script>
+const KEY='fernleaf_app_v1',APR={12:8.99,24:9.99,36:10.99,48:11.99,60:12.99};
+let s=JSON.parse(localStorage.getItem(KEY)||'null')||{step:0,d:{amount:5000,term:36}};
+const save=()=>localStorage.setItem(KEY,JSON.stringify(s));
+const $=id=>document.getElementById(id);
+const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function pay(a,t){const r=APR[t]/1200;return a*r/(1-Math.pow(1+r,-t));}
+function costHtml(){const a=+s.d.amount,t=+s.d.term;if(!(a>=1000&&a<=50000))return'<div class="cost">Enter an amount between $1,000 and $50,000 to see your cost.</div>';
+const m=pay(a,t);return`<div class="cost"><b>Estimated monthly payment: ${money(m)}</b><br>APR ${APR[t]}% fixed, ${t} months<br>Total interest: ${money(m*t-a)}<br>Total repaid: ${money(m*t)}<div class="note">Estimate only. Your final rate depends on the credit check.</div></div>`;}
+const F=(id,l,type='text',extra='')=>`<label for="${id}">${l}</label><input id="${id}" type="${type}" value="${(s.d[id]??'').toString().replace(/"/g,'&quot;')}" ${extra}><div class="err" id="e_${id}"></div>`;
+const steps=[
+{t:'Your loan',h:()=>F('amount','How much do you want to borrow? ($1,000 - $50,000)','number','min="1000" max="50000" step="100"')+`<label for="term">Repayment term</label><select id="term">${Object.keys(APR).map(k=>`<option value="${k}" ${+s.d.term==k?'selected':''}>${k} months</option>`).join('')}</select><div id="cost">${costHtml()}</div>`,
+ v:d=>{const e={},a=+d.amount;if(d.amount===''||isNaN(a))e.amount='Enter the amount you want to borrow.';else if(a<1000||a>50000)e.amount='Amount must be between $1,000 and $50,000.';else if(a%1)e.amount='Use whole dollars.';return e}},
+{t:'About you',h:()=>F('name','Full name','text','autocomplete="name"')+F('dob','Date of birth','date')+F('email','Email','email','autocomplete="email"')+F('phone','Phone (US)','tel','autocomplete="tel" placeholder="(555) 123-4567"'),
+ v:d=>{const e={};if(!d.name||d.name.trim().split(/\s+/).length<2)e.name='Enter your first and last name.';
+ if(!d.dob)e.dob='Enter your date of birth.';else{const b=new Date(d.dob),n=new Date();let age=n.getFullYear()-b.getFullYear();if(n<new Date(n.getFullYear(),b.getMonth(),b.getDate()))age--;if(isNaN(age)||age>120)e.dob='Enter a valid date of birth.';else if(age<18)e.dob='You must be 18 or older to apply.';}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email||''))e.email='Enter a valid email, like name@example.com.';
+ const p=(d.phone||'').replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');if(p.length!==10)e.phone='Enter a 10-digit US phone number.';return e}},
+{t:'Work and income',h:()=>`<label for="emp">Employment status</label><select id="emp">${['','Employed full-time','Employed part-time','Self-employed','Retired','Unemployed','Student'].map(o=>`<option ${s.d.emp===o?'selected':''} value="${o}">${o||'Select...'}</option>`).join('')}</select><div class="err" id="e_emp"></div>`+F('employer','Employer name (if employed)')+F('income','Annual income before tax ($)','number','min="0" step="1000"')+F('housing','Monthly rent or mortgage ($)','number','min="0"'),
+ v:d=>{const e={};if(!d.emp)e.emp='Select your employment status.';if(/Employed/.test(d.emp||'')&&!(d.employer||'').trim())e.employer='Enter your employer name.';
+ const i=+d.income;if(d.income===''||isNaN(i)||i<0)e.income='Enter your annual income (0 or more).';else if(i>10000000)e.income='Enter an income under $10,000,000.';
+ const h=+d.housing;if(d.housing===''||isNaN(h)||h<0)e.housing='Enter your monthly housing cost (0 if none).';return e}},
+{t:'Review and submit',h:()=>{const d=s.d;return`<p><b>${money(+d.amount)}</b> over <b>${d.term} months</b></p>${costHtml()}<p>${esc(d.name)}<br>${esc(d.email)} - ${esc(d.phone)}<br>${esc(d.emp)}${d.employer?', '+esc(d.employer):''}<br>Income ${money(+d.income)}/yr</p>
+<div class="chk"><input type="checkbox" id="consent" ${d.consent?'checked':''}><label for="consent" style="margin:0;font-weight:400">I authorize Fernleaf Credit to obtain my credit report to evaluate this application. This is a hard inquiry and may affect my credit score.</label></div><div class="err" id="e_consent"></div>`},
+ v:d=>d.consent?{}:{consent:'You must accept the credit check consent to submit.'}}];
+function esc(x){return String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function collect(){document.querySelectorAll('#app input,#app select').forEach(el=>{s.d[el.id]=el.type==='checkbox'?el.checked:el.value});save();}
+function render(){const app=$('app');
+ if(s.result)return renderResult();
+ const st=steps[s.step];
+ app.innerHTML=`${s.resumed?'<p class="note">Welcome back - we saved your progress.</p>':''}<div class="steps">${steps.map((_,i)=>`<div class="${i<=s.step?'on':''}"></div>`).join('')}</div><p class="note">Step ${s.step+1} of ${steps.length}</p><h2>${st.t}</h2><form id="f" novalidate>${st.h()}<div class="nav">${s.step?'<button type="button" class="sec" id="back">Back</button>':'<span></span>'}<button type="submit">${s.step===steps.length-1?'Submit application':'Continue'}</button></div></form><p class="note"><a href="#" id="reset">Start over</a></p>`;
+ $('f').addEventListener('input',()=>{collect();if($('cost'))$('cost').innerHTML=costHtml()});
+ $('f').addEventListener('change',()=>{collect();if($('cost'))$('cost').innerHTML=costHtml()});
+ if($('back'))$('back').onclick=()=>{collect();s.step--;s.resumed=false;save();render()};
+ $('reset').onclick=e=>{e.preventDefault();if(confirm('Clear your application and start over?')){localStorage.removeItem(KEY);s={step:0,d:{amount:5000,term:36}};render()}};
+ $('f').onsubmit=e=>{e.preventDefault();collect();const er=st.v(s.d);document.querySelectorAll('.err').forEach(x=>x.textContent='');document.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));
+  const ks=Object.keys(er);if(ks.length){ks.forEach(k=>{$('e_'+k).textContent=er[k];$(k).classList.add('bad')});$(ks[0]).focus();return}
+  s.resumed=false;if(s.step<steps.length-1){s.step++;save();render();scrollTo(0,0)}else submit()};}
+function submit(){$('app').innerHTML='<p>Reviewing your application...</p>';setTimeout(()=>{const d=s.d,inc=+d.income/12,m=pay(+d.amount,+d.term),dti=(m+ +d.housing)/(inc||1);
+ let o;if(inc<=0||dti>0.6)o='declined';else if(dti>0.4)o='review';else o='approved';
+ s.result={o,ref:'FL-'+Math.random().toString(36).slice(2,8).toUpperCase(),m};save();render()},1200)}
+function renderResult(){const r=s.result,d=s.d,M={approved:['You are pre-approved!',`Your estimated payment is ${money(r.m)}/month at ${APR[d.term]}% APR. We emailed next steps to ${esc(d.email)}.`],
+ review:['Your application is under review','A loan officer will contact you within 2 business days.'],declined:['We could not approve your application',`Based on your income and costs, we can't offer this loan right now. You can try a smaller amount or a longer term. We'll email a notice to ${esc(d.email)} within 30 days.`]}[r.o];
+ $('app').innerHTML=`<h2>${M[0]}</h2><p>${M[1]}</p><p class="note">Reference: ${r.ref}</p><button id="new">Start a new application</button>`;
+ $('new').onclick=()=>{localStorage.removeItem(KEY);s={step:0,d:{amount:5000,term:36}};render()};}
+if(localStorage.getItem(KEY)&&!s.result&&(s.step>0||s.d.name))s.resumed=true;
+render();
+</script></body></html>

@@ -1,0 +1,3647 @@
+{
+  "tool": "rashomon",
+  "version": "0.1.0",
+  "runId": "20261205-234129-76ed79b2",
+  "spec": {
+    "hash": "76ed79b2ee482b44cb0390084f31b6aaa830b05c8fe6596b0944883feaf98c40",
+    "lines": 45
+  },
+  "includeSpec": false,
+  "entropy": {
+    "score": 58,
+    "label": "divergent",
+    "verdict": "The builds diverge on most decisions the spec left open.",
+    "points": 44,
+    "diverged": 26,
+    "weightTotal": 101,
+    "weightDiverged": 59,
+    "defaults": 11,
+    "solo": 21,
+    "bySeverity": {
+      "high": 10,
+      "medium": 13,
+      "low": 3
+    }
+  },
+  "title": "Five builds split on 26 of 44 decisions",
+  "provenance": "5 independent Claude Code subagent builds (one model family), each given only the PRD and the output contract.",
+  "builds": [
+    {
+      "id": "build-1",
+      "label": "A",
+      "agent": "",
+      "ok": true,
+      "assumptions": 40,
+      "errors": [],
+      "warnings": [],
+      "probes": {
+        "first-screen": "short-step",
+        "empty-submit": "next-step",
+        "invalid-input": "next-step",
+        "valid-submit": "next-step"
+      },
+      "screenshot": true
+    },
+    {
+      "id": "build-2",
+      "label": "B",
+      "agent": "",
+      "ok": true,
+      "assumptions": 44,
+      "errors": [],
+      "warnings": [],
+      "probes": {
+        "first-screen": "short-step",
+        "empty-submit": "next-step",
+        "invalid-input": "next-step",
+        "valid-submit": "next-step"
+      },
+      "screenshot": true
+    },
+    {
+      "id": "build-3",
+      "label": "C",
+      "agent": "",
+      "ok": true,
+      "assumptions": 34,
+      "errors": [],
+      "warnings": [],
+      "probes": {
+        "first-screen": "short-step",
+        "empty-submit": "next-step",
+        "invalid-input": "next-step",
+        "valid-submit": "next-step"
+      },
+      "screenshot": true
+    },
+    {
+      "id": "build-4",
+      "label": "D",
+      "agent": "",
+      "ok": true,
+      "assumptions": 45,
+      "errors": [],
+      "warnings": [],
+      "probes": {
+        "first-screen": "short-step",
+        "empty-submit": "next-step",
+        "invalid-input": "next-step",
+        "valid-submit": "next-step"
+      },
+      "screenshot": true
+    },
+    {
+      "id": "build-5",
+      "label": "E",
+      "agent": "",
+      "ok": true,
+      "assumptions": 34,
+      "errors": [],
+      "warnings": [],
+      "probes": {
+        "first-screen": "short-step",
+        "empty-submit": "next-step",
+        "invalid-input": "inline-errors",
+        "valid-submit": "no-submit"
+      },
+      "screenshot": true
+    }
+  ],
+  "forks": [
+    {
+      "id": "F1",
+      "key": "consent.message",
+      "question": "Consent wording?",
+      "category": "copy",
+      "severity": "high",
+      "weight": 3,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "hard inquiry",
+          "label": "Authorize credit report, hard inquiry may affect score",
+          "builds": [
+            "B",
+            "E"
+          ]
+        },
+        {
+          "value": "checkbox text",
+          "label": "Agree to credit check, may affect score",
+          "builds": [
+            "A"
+          ]
+        },
+        {
+          "value": "custom text",
+          "label": "Authorize credit report, may affect score",
+          "builds": [
+            "C"
+          ]
+        },
+        {
+          "value": "checkbox",
+          "label": "Checkbox: agree Fernleaf may perform a credit check",
+          "builds": [
+            "D"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": true,
+      "split": 0.828,
+      "prdLines": [
+        {
+          "line": 27,
+          "count": 5
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F2",
+      "key": "rate",
+      "question": "What APR is shown?",
+      "category": "data",
+      "severity": "high",
+      "weight": 3,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "8.99-12.99",
+          "label": "Fixed by term, 8.99%-12.99%, shown as estimate",
+          "builds": [
+            "C",
+            "E"
+          ]
+        },
+        {
+          "value": "9.9-13.9%",
+          "label": "Made-up fixed APR by term, 9.9% to 13.9%",
+          "builds": [
+            "A"
+          ]
+        },
+        {
+          "value": "8.99-14.49",
+          "label": "Fixed made-up APR per term, 8.99% to 14.49%",
+          "builds": [
+            "B"
+          ]
+        },
+        {
+          "value": "tiered",
+          "label": "Fixed made-up APR tiered by amount: 11.99/9.99/8.99%",
+          "builds": [
+            "D"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": true,
+      "split": 0.828,
+      "prdLines": [
+        {
+          "line": 32,
+          "count": 5
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F3",
+      "key": "after.outcome",
+      "question": "After result?",
+      "category": "flow",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "restart",
+          "label": "Button to start new application",
+          "builds": [
+            "D"
+          ]
+        },
+        {
+          "value": "new app",
+          "label": "Result persists; button starts a new application and clears data",
+          "builds": [
+            "E"
+          ]
+        }
+      ],
+      "silent": [
+        "A",
+        "B",
+        "C"
+      ],
+      "addressed": 2,
+      "diverged": true,
+      "split": 1,
+      "prdLines": [
+        {
+          "line": 29,
+          "count": 2
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F4",
+      "key": "live",
+      "question": "When is cost shown?",
+      "category": "behavior",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "live",
+          "label": "Live on step 1 and on review",
+          "builds": [
+            "A"
+          ]
+        },
+        {
+          "value": "yes",
+          "label": "Recalculates on every amount/term change",
+          "builds": [
+            "D"
+          ]
+        }
+      ],
+      "silent": [
+        "B",
+        "C",
+        "E"
+      ],
+      "addressed": 2,
+      "diverged": true,
+      "split": 1,
+      "prdLines": [
+        {
+          "line": 32,
+          "count": 2
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F5",
+      "key": "decision.outcome",
+      "question": "How is outcome decided?",
+      "category": "behavior",
+      "severity": "high",
+      "weight": 3,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "dti rules",
+          "label": "Instant mock rules on debt-to-income: >60% or unemployed/no income declined, >40% or amount >$25k review, else approved",
+          "builds": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "value": "dti rule",
+          "label": "Simulated DTI: <=36% pre-approved, <=50% review, else declined",
+          "builds": [
+            "C",
+            "E"
+          ]
+        },
+        {
+          "value": "simulated dti",
+          "label": "Simulated: decline if income<12k or DTI>40%, review if >25%, else approve",
+          "builds": [
+            "D"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": true,
+      "split": 0.655,
+      "prdLines": [
+        {
+          "line": 29,
+          "count": 5
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F6",
+      "key": "consent.default",
+      "question": "Is consent prechecked?",
+      "category": "validation",
+      "severity": "high",
+      "weight": 3,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "no",
+          "label": "Unchecked by default",
+          "builds": [
+            "B",
+            "E"
+          ]
+        },
+        {
+          "value": "unchecked",
+          "label": "Unchecked, error if submitting without it",
+          "builds": [
+            "D"
+          ]
+        }
+      ],
+      "silent": [
+        "A",
+        "C"
+      ],
+      "addressed": 3,
+      "diverged": true,
+      "split": 0.579,
+      "prdLines": [
+        {
+          "line": 27,
+          "count": 3
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F7",
+      "key": "outcome.state",
+      "question": "Which outcomes?",
+      "category": "flow",
+      "severity": "high",
+      "weight": 3,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "3 states",
+          "label": "Pre-approved, under review, declined",
+          "builds": [
+            "A",
+            "D"
+          ]
+        },
+        {
+          "value": "3",
+          "label": "Conditionally approved, Under review, Declined",
+          "builds": [
+            "B"
+          ]
+        }
+      ],
+      "silent": [
+        "C",
+        "E"
+      ],
+      "addressed": 3,
+      "diverged": true,
+      "split": 0.579,
+      "prdLines": [
+        {
+          "line": 29,
+          "count": 3
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F8",
+      "key": "persist.resume",
+      "question": "How do they resume?",
+      "category": "flow",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "auto",
+          "label": "Automatically restored to last step on reload",
+          "builds": [
+            "A",
+            "D"
+          ]
+        },
+        {
+          "value": "banner",
+          "label": "Return to saved step with 'Welcome back' banner and Start over link",
+          "builds": [
+            "B"
+          ]
+        },
+        {
+          "value": "resume step",
+          "label": "Resumes at saved step with welcome-back banner and Start over link",
+          "builds": [
+            "C"
+          ]
+        },
+        {
+          "value": "yes",
+          "label": "'Welcome back' note when progress restored",
+          "builds": [
+            "E"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": true,
+      "split": 0.828,
+      "prdLines": [
+        {
+          "line": 31,
+          "count": 5
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F9",
+      "key": "message.outcome",
+      "question": "Outcome copy?",
+      "category": "copy",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "3 outcomes",
+          "label": "Title, explanation, email follow-up timing, reference number",
+          "builds": [
+            "C",
+            "E"
+          ]
+        },
+        {
+          "value": "see copy",
+          "label": "Headline, explanation, emailed follow-up, review within 2 business days",
+          "builds": [
+            "A"
+          ]
+        },
+        {
+          "value": "copy",
+          "label": "Email next steps; review within 2 business days; decline letter within 30 days",
+          "builds": [
+            "D"
+          ]
+        }
+      ],
+      "silent": [
+        "B"
+      ],
+      "addressed": 4,
+      "diverged": true,
+      "split": 0.75,
+      "prdLines": [
+        {
+          "line": 29,
+          "count": 4
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F10",
+      "key": "timing.validate",
+      "question": "When does validation run?",
+      "category": "behavior",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "on submit",
+          "label": "On Continue/Submit per step",
+          "builds": [
+            "A",
+            "E"
+          ]
+        },
+        {
+          "value": "on continue",
+          "label": "On Continue/Submit per step, inline messages, focus first error",
+          "builds": [
+            "C",
+            "D"
+          ]
+        },
+        {
+          "value": "blur+continue",
+          "label": "On blur and on Continue; first error field focused",
+          "builds": [
+            "B"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": true,
+      "split": 0.655,
+      "prdLines": [
+        {
+          "line": 28,
+          "count": 5
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F11",
+      "key": "step",
+      "question": "How is the form split?",
+      "category": "flow",
+      "severity": "high",
+      "weight": 3,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "4 steps",
+          "label": "4 steps: loan, about you, work/income, review",
+          "builds": [
+            "A",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "value": "4",
+          "label": "4 steps: loan, about you, work/income, review+consent, with progress bar",
+          "builds": [
+            "B",
+            "E"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": true,
+      "split": 0.418,
+      "prdLines": [
+        {
+          "line": 30,
+          "count": 5
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F12",
+      "key": "employment.option.status",
+      "question": "Status options?",
+      "category": "data",
+      "severity": "high",
+      "weight": 3,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "6 options",
+          "label": "Full-time, part-time, self-employed, retired, unemployed, student",
+          "builds": [
+            "A",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "value": "5 options",
+          "label": "Employed, Self-employed, Retired, Student, Not employed",
+          "builds": [
+            "B"
+          ]
+        }
+      ],
+      "silent": [
+        "C"
+      ],
+      "addressed": 4,
+      "diverged": true,
+      "split": 0.406,
+      "prdLines": [
+        {
+          "line": 26,
+          "count": 4
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F13",
+      "key": "income.maximum",
+      "question": "Income limits?",
+      "category": "validation",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "0-10m",
+          "label": "0 to $10,000,000",
+          "builds": [
+            "A",
+            "B",
+            "D"
+          ]
+        },
+        {
+          "value": "10000000",
+          "label": "Under $10,000,000; zero allowed",
+          "builds": [
+            "C"
+          ]
+        },
+        {
+          "value": "0-10000000",
+          "label": "0 to $10,000,000; unemployed allowed to submit",
+          "builds": [
+            "E"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": true,
+      "split": 0.59,
+      "prdLines": [
+        {
+          "line": 26,
+          "count": 5
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F14",
+      "key": "display.validate",
+      "question": "How are errors shown?",
+      "category": "error",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "inline",
+          "label": "Red inline message under field, red border",
+          "builds": [
+            "B",
+            "D"
+          ]
+        },
+        {
+          "value": "inline+summary",
+          "label": "Inline messages, red borders, summary count, focus first error",
+          "builds": [
+            "A"
+          ]
+        }
+      ],
+      "silent": [
+        "C",
+        "E"
+      ],
+      "addressed": 3,
+      "diverged": true,
+      "split": 0.579,
+      "prdLines": [
+        {
+          "line": 28,
+          "count": 3
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F15",
+      "key": "expiry.persist",
+      "question": "Does saved data expire?",
+      "category": "data",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "no",
+          "label": "Never expires; cleared only on starting new application",
+          "builds": [
+            "A",
+            "C"
+          ]
+        },
+        {
+          "value": "never",
+          "label": "Never expires",
+          "builds": [
+            "B"
+          ]
+        }
+      ],
+      "silent": [
+        "D",
+        "E"
+      ],
+      "addressed": 3,
+      "diverged": true,
+      "split": 0.579,
+      "prdLines": [
+        {
+          "line": 31,
+          "count": 3
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F16",
+      "key": "empty",
+      "question": "Cost with invalid amount?",
+      "category": "empty",
+      "severity": "low",
+      "weight": 1,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "prompt",
+          "label": "Prompt to enter amount in range",
+          "builds": [
+            "A"
+          ]
+        },
+        {
+          "value": "placeholder",
+          "label": "Placeholder prompt instead of numbers",
+          "builds": [
+            "D"
+          ]
+        }
+      ],
+      "silent": [
+        "B",
+        "C",
+        "E"
+      ],
+      "addressed": 2,
+      "diverged": true,
+      "split": 1,
+      "prdLines": [
+        {
+          "line": 32,
+          "count": 2
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F17",
+      "key": "age.birthdate.personal",
+      "question": "Age check?",
+      "category": "validation",
+      "severity": "high",
+      "weight": 3,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "18",
+          "label": "Must be 18+, reject age over 120",
+          "builds": [
+            "A",
+            "B",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "value": "18-120",
+          "label": "Must be 18+, reject over 120",
+          "builds": [
+            "C"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": true,
+      "split": 0.311,
+      "prdLines": [
+        {
+          "line": 19,
+          "count": 4
+        },
+        {
+          "line": 25,
+          "count": 1
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F18",
+      "key": "probe.invalid-input",
+      "question": "What happens with invalid input (letters in a number field, a negative amount)?",
+      "category": "validation",
+      "severity": "high",
+      "weight": 3,
+      "cosmetic": false,
+      "source": "probe",
+      "variants": [
+        {
+          "value": "next-step",
+          "label": "Moves on to another step",
+          "builds": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "value": "inline-errors",
+          "label": "Blocked, with inline field errors",
+          "builds": [
+            "E"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": true,
+      "split": 0.311,
+      "prdLines": [],
+      "prdQuote": ""
+    },
+    {
+      "id": "F19",
+      "key": "probe.valid-submit",
+      "question": "What does the user see after a complete, plausible submission?",
+      "category": "flow",
+      "severity": "high",
+      "weight": 3,
+      "cosmetic": false,
+      "source": "probe",
+      "variants": [
+        {
+          "value": "next-step",
+          "label": "Moves on to another step",
+          "builds": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "value": "no-submit",
+          "label": "No submit control found",
+          "builds": [
+            "E"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": true,
+      "split": 0.311,
+      "prdLines": [],
+      "prdQuote": ""
+    },
+    {
+      "id": "F20",
+      "key": "amount.default",
+      "question": "Default amount?",
+      "category": "data",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "5000",
+          "label": "Prefilled $5,000",
+          "builds": [
+            "A",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "value": "10000",
+          "label": "Prefilled $10,000",
+          "builds": [
+            "B",
+            "C"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": true,
+      "split": 0.418,
+      "prdLines": [
+        {
+          "line": 23,
+          "count": 5
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F21",
+      "key": "email.personal",
+      "question": "Email validation?",
+      "category": "validation",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "regex",
+          "label": "Simple x@y.z pattern",
+          "builds": [
+            "A",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "value": "pattern",
+          "label": "Simple pattern x@y.zz",
+          "builds": [
+            "B",
+            "E"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": true,
+      "split": 0.418,
+      "prdLines": [
+        {
+          "line": 25,
+          "count": 5
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F22",
+      "key": "disclaimer",
+      "question": "Is the cost an estimate?",
+      "category": "copy",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "yes",
+          "label": "Labeled estimate dependent on credit check",
+          "builds": [
+            "B",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "value": "estimate note",
+          "label": "Estimate only, final rate depends on credit check",
+          "builds": [
+            "C"
+          ]
+        }
+      ],
+      "silent": [
+        "A"
+      ],
+      "addressed": 4,
+      "diverged": true,
+      "split": 0.406,
+      "prdLines": [
+        {
+          "line": 32,
+          "count": 4
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F23",
+      "key": "display",
+      "question": "What cost figures?",
+      "category": "behavior",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "monthly+total",
+          "label": "Monthly payment, APR, total interest, total repaid, live-updating",
+          "builds": [
+            "A",
+            "B",
+            "E"
+          ]
+        },
+        {
+          "value": "4 figures",
+          "label": "Monthly payment, APR, total interest, total repaid; live updating",
+          "builds": [
+            "C"
+          ]
+        }
+      ],
+      "silent": [
+        "D"
+      ],
+      "addressed": 4,
+      "diverged": true,
+      "split": 0.406,
+      "prdLines": [
+        {
+          "line": 32,
+          "count": 4
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F24",
+      "key": "employer.employment.required",
+      "question": "When is employer required?",
+      "category": "validation",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "conditional",
+          "label": "Only for employed statuses",
+          "builds": [
+            "A",
+            "B",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "value": "employed only",
+          "label": "Only for employed statuses",
+          "builds": [
+            "C"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": true,
+      "split": 0.311,
+      "prdLines": [
+        {
+          "line": 26,
+          "count": 5
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F25",
+      "key": "amount",
+      "question": "How is amount chosen?",
+      "category": "behavior",
+      "severity": "low",
+      "weight": 1,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "number input",
+          "label": "Number input, step $100",
+          "builds": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "value": "number field",
+          "label": "Numeric text field",
+          "builds": [
+            "D",
+            "E"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": true,
+      "split": 0.418,
+      "prdLines": [
+        {
+          "line": 23,
+          "count": 5
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F26",
+      "key": "outcome.reference",
+      "question": "Reference number?",
+      "category": "data",
+      "severity": "low",
+      "weight": 1,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "yes",
+          "label": "Random FL-XXXXXX",
+          "builds": [
+            "A",
+            "B",
+            "D"
+          ]
+        },
+        {
+          "value": "fl-xxxxxx",
+          "label": "FL- plus 6 random chars",
+          "builds": [
+            "C",
+            "E"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": true,
+      "split": 0.418,
+      "prdLines": [
+        {
+          "line": 29,
+          "count": 5
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F27",
+      "key": "amount.maximum",
+      "question": "Largest loan amount?",
+      "category": "validation",
+      "severity": "high",
+      "weight": 3,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "50000",
+          "label": "$50,000 maximum with inline error",
+          "builds": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 23,
+          "count": 5
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F28",
+      "key": "amount.minimum",
+      "question": "Smallest loan amount?",
+      "category": "validation",
+      "severity": "high",
+      "weight": 3,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "1000",
+          "label": "$1,000 minimum with inline error",
+          "builds": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 23,
+          "count": 5
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F29",
+      "key": "option.term",
+      "question": "Which terms are offered?",
+      "category": "data",
+      "severity": "high",
+      "weight": 3,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "12-60 months",
+          "label": "12, 24, 36, 48, 60 months",
+          "builds": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 24,
+          "count": 5
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F30",
+      "key": "probe.empty-submit",
+      "question": "What happens when the user submits with nothing filled in?",
+      "category": "empty",
+      "severity": "high",
+      "weight": 3,
+      "cosmetic": false,
+      "source": "probe",
+      "variants": [
+        {
+          "value": "next-step",
+          "label": "Moves on to another step",
+          "builds": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [],
+      "prdQuote": ""
+    },
+    {
+      "id": "F31",
+      "key": "persist.pii.security",
+      "question": "Is PII stored unencrypted locally?",
+      "category": "security",
+      "severity": "high",
+      "weight": 3,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "yes",
+          "label": "Yes, plain localStorage",
+          "builds": [
+            "A",
+            "B",
+            "D",
+            "E"
+          ]
+        }
+      ],
+      "silent": [
+        "C"
+      ],
+      "addressed": 4,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 31,
+          "count": 4
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F32",
+      "key": "consent.placement",
+      "question": "Where is consent?",
+      "category": "flow",
+      "severity": "high",
+      "weight": 3,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "review step",
+          "label": "Unchecked checkbox on review step",
+          "builds": [
+            "A",
+            "C"
+          ]
+        }
+      ],
+      "silent": [
+        "B",
+        "D",
+        "E"
+      ],
+      "addressed": 2,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 27,
+          "count": 2
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F33",
+      "key": "employment",
+      "question": "Which employment fields?",
+      "category": "data",
+      "severity": "high",
+      "weight": 3,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "4 fields",
+          "label": "Status, employer name, annual gross income, monthly housing cost",
+          "builds": [
+            "A",
+            "E"
+          ]
+        }
+      ],
+      "silent": [
+        "B",
+        "C",
+        "D"
+      ],
+      "addressed": 2,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 26,
+          "count": 2
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F34",
+      "key": "back",
+      "question": "Can go back?",
+      "category": "flow",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "yes",
+          "label": "Back button keeps entered data",
+          "builds": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 30,
+          "count": 5
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F35",
+      "key": "default.term",
+      "question": "Default term?",
+      "category": "data",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "36",
+          "label": "36 months",
+          "builds": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 24,
+          "count": 5
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F36",
+      "key": "personal.phone",
+      "question": "Phone validation?",
+      "category": "validation",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "10 digits",
+          "label": "10 US digits, optional leading 1",
+          "builds": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 25,
+          "count": 5
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F37",
+      "key": "probe.first-screen",
+      "question": "What does a new user see first?",
+      "category": "flow",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "probe",
+      "variants": [
+        {
+          "value": "short-step",
+          "label": "A short first step",
+          "builds": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [],
+      "prdQuote": ""
+    },
+    {
+      "id": "F38",
+      "key": "fee",
+      "question": "Are fees included?",
+      "category": "data",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "no",
+          "label": "No origination fees",
+          "builds": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ],
+      "silent": [
+        "E"
+      ],
+      "addressed": 4,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 32,
+          "count": 4
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F39",
+      "key": "name.personal",
+      "question": "Name validation?",
+      "category": "validation",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "2 words",
+          "label": "At least two words",
+          "builds": [
+            "A",
+            "B",
+            "C",
+            "E"
+          ]
+        }
+      ],
+      "silent": [
+        "D"
+      ],
+      "addressed": 4,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 25,
+          "count": 4
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F40",
+      "key": "amount.increment",
+      "question": "What increments are allowed?",
+      "category": "validation",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "100",
+          "label": "Multiples of $100",
+          "builds": [
+            "B",
+            "D"
+          ]
+        }
+      ],
+      "silent": [
+        "A",
+        "C",
+        "E"
+      ],
+      "addressed": 2,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 23,
+          "count": 2
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F41",
+      "key": "income.period",
+      "question": "Income period?",
+      "category": "data",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "annual",
+          "label": "Annual gross income",
+          "builds": [
+            "B",
+            "D"
+          ]
+        }
+      ],
+      "silent": [
+        "A",
+        "C",
+        "E"
+      ],
+      "addressed": 2,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 26,
+          "count": 2
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F42",
+      "key": "outcome.persist",
+      "question": "After submit on reload?",
+      "category": "flow",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "persist",
+          "label": "Result stays shown; Start new application clears data",
+          "builds": [
+            "A",
+            "C"
+          ]
+        }
+      ],
+      "silent": [
+        "B",
+        "D",
+        "E"
+      ],
+      "addressed": 2,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 29,
+          "count": 2
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F43",
+      "key": "review",
+      "question": "Is there a review step?",
+      "category": "flow",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "yes",
+          "label": "Short summary on consent step, no per-field edit links",
+          "builds": [
+            "B",
+            "D"
+          ]
+        }
+      ],
+      "silent": [
+        "A",
+        "C",
+        "E"
+      ],
+      "addressed": 2,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 27,
+          "count": 2
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F44",
+      "key": "metric.tracking",
+      "question": "Instrument success metrics?",
+      "category": "behavior",
+      "severity": "low",
+      "weight": 1,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "no",
+          "label": "No analytics implemented",
+          "builds": [
+            "A",
+            "B"
+          ]
+        }
+      ],
+      "silent": [
+        "C",
+        "D",
+        "E"
+      ],
+      "addressed": 2,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 42,
+          "count": 2
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F45",
+      "key": "income",
+      "question": "Which employment/income fields?",
+      "category": "data",
+      "severity": "high",
+      "weight": 3,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "4 fields",
+          "label": "Status, employer, annual income, monthly housing cost",
+          "builds": [
+            "C"
+          ]
+        }
+      ],
+      "silent": [
+        "A",
+        "B",
+        "D",
+        "E"
+      ],
+      "addressed": 1,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 26,
+          "count": 1
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F46",
+      "key": "access.age.gate",
+      "question": "Block under-18 before start?",
+      "category": "access",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "dob only",
+          "label": "No gate; enforced at DOB validation",
+          "builds": [
+            "B"
+          ]
+        }
+      ],
+      "silent": [
+        "A",
+        "C",
+        "D",
+        "E"
+      ],
+      "addressed": 1,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 19,
+          "count": 1
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F47",
+      "key": "access.region",
+      "question": "Restrict to US?",
+      "category": "access",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "no",
+          "label": "Not enforced beyond US phone format",
+          "builds": [
+            "B"
+          ]
+        }
+      ],
+      "silent": [
+        "A",
+        "C",
+        "D",
+        "E"
+      ],
+      "addressed": 1,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 19,
+          "count": 1
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F48",
+      "key": "clear.persist",
+      "question": "When saved data cleared?",
+      "category": "security",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "on submit",
+          "label": "On submit or Start over",
+          "builds": [
+            "D"
+          ]
+        }
+      ],
+      "silent": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "addressed": 1,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 31,
+          "count": 1
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F49",
+      "key": "formula",
+      "question": "How cost computed?",
+      "category": "behavior",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "amortized",
+          "label": "Standard amortization; monthly, total interest, total repaid",
+          "builds": [
+            "D"
+          ]
+        }
+      ],
+      "silent": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "addressed": 1,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 32,
+          "count": 1
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F50",
+      "key": "housing",
+      "question": "Extra affordability fields?",
+      "category": "data",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "yes",
+          "label": "Housing status collected",
+          "builds": [
+            "D"
+          ]
+        }
+      ],
+      "silent": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "addressed": 1,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 26,
+          "count": 1
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F51",
+      "key": "housing.income",
+      "question": "Collect housing cost?",
+      "category": "data",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "yes",
+          "label": "Monthly rent/mortgage required, 0 allowed",
+          "builds": [
+            "B"
+          ]
+        }
+      ],
+      "silent": [
+        "A",
+        "C",
+        "D",
+        "E"
+      ],
+      "addressed": 1,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 26,
+          "count": 1
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F52",
+      "key": "income.option.status",
+      "question": "Employment statuses?",
+      "category": "data",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "6 options",
+          "label": "Full-time, part-time, self-employed, retired, student, unemployed",
+          "builds": [
+            "C"
+          ]
+        }
+      ],
+      "silent": [
+        "A",
+        "B",
+        "D",
+        "E"
+      ],
+      "addressed": 1,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 26,
+          "count": 1
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F53",
+      "key": "message.validate",
+      "question": "Error message style?",
+      "category": "copy",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "inline",
+          "label": "Specific inline messages under each field",
+          "builds": [
+            "E"
+          ]
+        }
+      ],
+      "silent": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "addressed": 1,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 28,
+          "count": 1
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F54",
+      "key": "name",
+      "question": "Full name rule?",
+      "category": "validation",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "2 words",
+          "label": "At least two words",
+          "builds": [
+            "D"
+          ]
+        }
+      ],
+      "silent": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "addressed": 1,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 25,
+          "count": 1
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F55",
+      "key": "next.outcome",
+      "question": "What next steps are stated?",
+      "category": "copy",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "email",
+          "label": "Email follow-up within 1-2 business days; decline mentions letter",
+          "builds": [
+            "B"
+          ]
+        }
+      ],
+      "silent": [
+        "A",
+        "C",
+        "D",
+        "E"
+      ],
+      "addressed": 1,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 29,
+          "count": 1
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F56",
+      "key": "persist.reset",
+      "question": "Can user clear progress?",
+      "category": "behavior",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "yes",
+          "label": "Start over link with confirm dialog",
+          "builds": [
+            "E"
+          ]
+        }
+      ],
+      "silent": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "addressed": 1,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 31,
+          "count": 1
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F57",
+      "key": "access.currency",
+      "question": "Currency/locale?",
+      "category": "data",
+      "severity": "low",
+      "weight": 1,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "usd",
+          "label": "USD, en-US formatting",
+          "builds": [
+            "D"
+          ]
+        }
+      ],
+      "silent": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "addressed": 1,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 19,
+          "count": 1
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F58",
+      "key": "after.persist.submit",
+      "question": "Is outcome persisted?",
+      "category": "behavior",
+      "severity": "low",
+      "weight": 1,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "yes",
+          "label": "Outcome shown again on reload until new application",
+          "builds": [
+            "B"
+          ]
+        }
+      ],
+      "silent": [
+        "A",
+        "C",
+        "D",
+        "E"
+      ],
+      "addressed": 1,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 31,
+          "count": 1
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F59",
+      "key": "birthdate.maximum",
+      "question": "Max age?",
+      "category": "validation",
+      "severity": "low",
+      "weight": 1,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "120",
+          "label": "Over 120 treated as invalid",
+          "builds": [
+            "D"
+          ]
+        }
+      ],
+      "silent": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "addressed": 1,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 25,
+          "count": 1
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F60",
+      "key": "currency.locale",
+      "question": "Currency format?",
+      "category": "data",
+      "severity": "low",
+      "weight": 1,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "usd",
+          "label": "USD en-US with cents",
+          "builds": [
+            "A"
+          ]
+        }
+      ],
+      "silent": [
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "addressed": 1,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 19,
+          "count": 1
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F61",
+      "key": "escape.security",
+      "question": "Is user text escaped?",
+      "category": "security",
+      "severity": "low",
+      "weight": 1,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "yes",
+          "label": "HTML-escaped when echoed",
+          "builds": [
+            "B"
+          ]
+        }
+      ],
+      "silent": [
+        "A",
+        "C",
+        "D",
+        "E"
+      ],
+      "addressed": 1,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 25,
+          "count": 1
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F62",
+      "key": "loading.outcome",
+      "question": "Submit delay?",
+      "category": "behavior",
+      "severity": "low",
+      "weight": 1,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "1.2s",
+          "label": "1.2s submitting message",
+          "builds": [
+            "D"
+          ]
+        }
+      ],
+      "silent": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "addressed": 1,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 29,
+          "count": 1
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F63",
+      "key": "loading.submit",
+      "question": "What happens during submit?",
+      "category": "behavior",
+      "severity": "low",
+      "weight": 1,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "1.2s",
+          "label": "Button disabled, 'Submitting...' for 1.2s simulated",
+          "builds": [
+            "B"
+          ]
+        }
+      ],
+      "silent": [
+        "A",
+        "C",
+        "D",
+        "E"
+      ],
+      "addressed": 1,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 29,
+          "count": 1
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F64",
+      "key": "outcome.restart",
+      "question": "What after outcome?",
+      "category": "flow",
+      "severity": "low",
+      "weight": 1,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "button",
+          "label": "'Start a new application' clears saved data",
+          "builds": [
+            "B"
+          ]
+        }
+      ],
+      "silent": [
+        "A",
+        "C",
+        "D",
+        "E"
+      ],
+      "addressed": 1,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 29,
+          "count": 1
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F65",
+      "key": "review.summary",
+      "question": "Review page shown?",
+      "category": "flow",
+      "severity": "low",
+      "weight": 1,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "yes",
+          "label": "Summary of all entries before submit",
+          "builds": [
+            "C"
+          ]
+        }
+      ],
+      "silent": [
+        "A",
+        "B",
+        "D",
+        "E"
+      ],
+      "addressed": 1,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 29,
+          "count": 1
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F66",
+      "key": "brand.style",
+      "question": "Visual style?",
+      "category": "cosmetic",
+      "severity": "low",
+      "weight": 1,
+      "cosmetic": true,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "green",
+          "label": "Green Fernleaf palette, mobile-first card",
+          "builds": [
+            "A",
+            "B",
+            "E"
+          ]
+        },
+        {
+          "value": "green card",
+          "label": "Green brand color, centered card, mobile-friendly",
+          "builds": [
+            "C"
+          ]
+        }
+      ],
+      "silent": [
+        "D"
+      ],
+      "addressed": 4,
+      "diverged": true,
+      "split": 0.406,
+      "prdLines": [
+        {
+          "line": 3,
+          "count": 3
+        },
+        {
+          "line": 19,
+          "count": 1
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F67",
+      "key": "mechanism.persist",
+      "question": "How is progress saved?",
+      "category": "stack",
+      "severity": "high",
+      "weight": 3,
+      "cosmetic": true,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "localstorage",
+          "label": "localStorage on every input on this device only",
+          "builds": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 31,
+          "count": 5
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F68",
+      "key": "progress",
+      "question": "Show progress?",
+      "category": "cosmetic",
+      "severity": "low",
+      "weight": 1,
+      "cosmetic": true,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "yes",
+          "label": "Progress bar plus Step X of 4",
+          "builds": [
+            "A",
+            "D"
+          ]
+        }
+      ],
+      "silent": [
+        "B",
+        "C",
+        "E"
+      ],
+      "addressed": 2,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 30,
+          "count": 2
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F69",
+      "key": "single.stack",
+      "question": "Technology?",
+      "category": "stack",
+      "severity": "low",
+      "weight": 1,
+      "cosmetic": true,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "vanilla",
+          "label": "Vanilla HTML/CSS/JS, no frameworks",
+          "builds": [
+            "B",
+            "E"
+          ]
+        }
+      ],
+      "silent": [
+        "A",
+        "C",
+        "D"
+      ],
+      "addressed": 2,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 1,
+          "count": 1
+        },
+        {
+          "line": 11,
+          "count": 1
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F70",
+      "key": "stack.tech",
+      "question": "Technology?",
+      "category": "stack",
+      "severity": "low",
+      "weight": 1,
+      "cosmetic": true,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "vanilla",
+          "label": "Vanilla HTML/CSS/JS single file",
+          "builds": [
+            "A",
+            "C"
+          ]
+        }
+      ],
+      "silent": [
+        "B",
+        "D",
+        "E"
+      ],
+      "addressed": 2,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 1,
+          "count": 1
+        },
+        {
+          "line": 11,
+          "count": 1
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F71",
+      "key": "brand.cosmetic",
+      "question": "Branding?",
+      "category": "cosmetic",
+      "severity": "low",
+      "weight": 1,
+      "cosmetic": true,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "green",
+          "label": "Green Fernleaf header, system font",
+          "builds": [
+            "D"
+          ]
+        }
+      ],
+      "silent": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "addressed": 1,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 30,
+          "count": 1
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F72",
+      "key": "control.term",
+      "question": "Term control?",
+      "category": "cosmetic",
+      "severity": "low",
+      "weight": 1,
+      "cosmetic": true,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "dropdown",
+          "label": "Dropdown",
+          "builds": [
+            "D"
+          ]
+        }
+      ],
+      "silent": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "addressed": 1,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 24,
+          "count": 1
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F73",
+      "key": "currency.format",
+      "question": "Money format?",
+      "category": "cosmetic",
+      "severity": "low",
+      "weight": 1,
+      "cosmetic": true,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "usd",
+          "label": "USD en-US with 2 decimals",
+          "builds": [
+            "C"
+          ]
+        }
+      ],
+      "silent": [
+        "A",
+        "B",
+        "D",
+        "E"
+      ],
+      "addressed": 1,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 32,
+          "count": 1
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F74",
+      "key": "delay.outcome",
+      "question": "Decision delay?",
+      "category": "cosmetic",
+      "severity": "low",
+      "weight": 1,
+      "cosmetic": true,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "1.2s",
+          "label": "1.2s simulated review spinner text",
+          "builds": [
+            "E"
+          ]
+        }
+      ],
+      "silent": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "addressed": 1,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 29,
+          "count": 1
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F75",
+      "key": "network.submit",
+      "question": "Is there a backend?",
+      "category": "stack",
+      "severity": "low",
+      "weight": 1,
+      "cosmetic": true,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "no",
+          "label": "No; decision computed client-side",
+          "builds": [
+            "A"
+          ]
+        }
+      ],
+      "silent": [
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "addressed": 1,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 29,
+          "count": 1
+        }
+      ],
+      "prdQuote": ""
+    },
+    {
+      "id": "F76",
+      "key": "stack.vanilla",
+      "question": "Technology?",
+      "category": "stack",
+      "severity": "low",
+      "weight": 1,
+      "cosmetic": true,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "vanilla",
+          "label": "Vanilla HTML/CSS/JS single file",
+          "builds": [
+            "D"
+          ]
+        }
+      ],
+      "silent": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "addressed": 1,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 30,
+          "count": 1
+        }
+      ],
+      "prdQuote": ""
+    }
+  ],
+  "patch": [
+    {
+      "fork": "F1",
+      "line": 27,
+      "quote": "",
+      "question": "Consent wording?",
+      "options": [
+        {
+          "label": "Authorize credit report, hard inquiry may affect score",
+          "builds": [
+            "B",
+            "E"
+          ]
+        },
+        {
+          "label": "Agree to credit check, may affect score",
+          "builds": [
+            "A"
+          ]
+        },
+        {
+          "label": "Authorize credit report, may affect score",
+          "builds": [
+            "C"
+          ]
+        },
+        {
+          "label": "Checkbox: agree Fernleaf may perform a credit check",
+          "builds": [
+            "D"
+          ]
+        }
+      ],
+      "majority": true,
+      "pin": "Consent wording? Authorize credit report, hard inquiry may affect score."
+    },
+    {
+      "fork": "F2",
+      "line": 32,
+      "quote": "",
+      "question": "What APR is shown?",
+      "options": [
+        {
+          "label": "Fixed by term, 8.99%-12.99%, shown as estimate",
+          "builds": [
+            "C",
+            "E"
+          ]
+        },
+        {
+          "label": "Made-up fixed APR by term, 9.9% to 13.9%",
+          "builds": [
+            "A"
+          ]
+        },
+        {
+          "label": "Fixed made-up APR per term, 8.99% to 14.49%",
+          "builds": [
+            "B"
+          ]
+        },
+        {
+          "label": "Fixed made-up APR tiered by amount: 11.99/9.99/8.99%",
+          "builds": [
+            "D"
+          ]
+        }
+      ],
+      "majority": true,
+      "pin": "What APR is shown? Fixed by term, 8.99%-12.99%, shown as estimate."
+    },
+    {
+      "fork": "F3",
+      "line": 29,
+      "quote": "",
+      "question": "After result?",
+      "options": [
+        {
+          "label": "Button to start new application",
+          "builds": [
+            "D"
+          ]
+        },
+        {
+          "label": "Result persists; button starts a new application and clears data",
+          "builds": [
+            "E"
+          ]
+        }
+      ],
+      "majority": false,
+      "pin": "After result? [decide: Button to start new application / Result persists; button starts a new application and clears data]."
+    },
+    {
+      "fork": "F4",
+      "line": 32,
+      "quote": "",
+      "question": "When is cost shown?",
+      "options": [
+        {
+          "label": "Live on step 1 and on review",
+          "builds": [
+            "A"
+          ]
+        },
+        {
+          "label": "Recalculates on every amount/term change",
+          "builds": [
+            "D"
+          ]
+        }
+      ],
+      "majority": false,
+      "pin": "When is cost shown? [decide: Live on step 1 and on review / Recalculates on every amount/term change]."
+    },
+    {
+      "fork": "F5",
+      "line": 29,
+      "quote": "",
+      "question": "How is outcome decided?",
+      "options": [
+        {
+          "label": "Instant mock rules on debt-to-income: >60% or unemployed/no income declined, >40% or amount >$25k review, else approved",
+          "builds": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "label": "Simulated DTI: <=36% pre-approved, <=50% review, else declined",
+          "builds": [
+            "C",
+            "E"
+          ]
+        },
+        {
+          "label": "Simulated: decline if income<12k or DTI>40%, review if >25%, else approve",
+          "builds": [
+            "D"
+          ]
+        }
+      ],
+      "majority": true,
+      "pin": "How is outcome decided? Instant mock rules on debt-to-income: >60% or unemployed/no income declined, >40% or amount >$25k review, else approved."
+    },
+    {
+      "fork": "F6",
+      "line": 27,
+      "quote": "",
+      "question": "Is consent prechecked?",
+      "options": [
+        {
+          "label": "Unchecked by default",
+          "builds": [
+            "B",
+            "E"
+          ]
+        },
+        {
+          "label": "Unchecked, error if submitting without it",
+          "builds": [
+            "D"
+          ]
+        }
+      ],
+      "majority": true,
+      "pin": "Is consent prechecked? Unchecked by default."
+    },
+    {
+      "fork": "F7",
+      "line": 29,
+      "quote": "",
+      "question": "Which outcomes?",
+      "options": [
+        {
+          "label": "Pre-approved, under review, declined",
+          "builds": [
+            "A",
+            "D"
+          ]
+        },
+        {
+          "label": "Conditionally approved, Under review, Declined",
+          "builds": [
+            "B"
+          ]
+        }
+      ],
+      "majority": true,
+      "pin": "Which outcomes? Pre-approved, under review, declined."
+    },
+    {
+      "fork": "F8",
+      "line": 31,
+      "quote": "",
+      "question": "How do they resume?",
+      "options": [
+        {
+          "label": "Automatically restored to last step on reload",
+          "builds": [
+            "A",
+            "D"
+          ]
+        },
+        {
+          "label": "Return to saved step with 'Welcome back' banner and Start over link",
+          "builds": [
+            "B"
+          ]
+        },
+        {
+          "label": "Resumes at saved step with welcome-back banner and Start over link",
+          "builds": [
+            "C"
+          ]
+        },
+        {
+          "label": "'Welcome back' note when progress restored",
+          "builds": [
+            "E"
+          ]
+        }
+      ],
+      "majority": true,
+      "pin": "How do they resume? Automatically restored to last step on reload."
+    },
+    {
+      "fork": "F9",
+      "line": 29,
+      "quote": "",
+      "question": "Outcome copy?",
+      "options": [
+        {
+          "label": "Title, explanation, email follow-up timing, reference number",
+          "builds": [
+            "C",
+            "E"
+          ]
+        },
+        {
+          "label": "Headline, explanation, emailed follow-up, review within 2 business days",
+          "builds": [
+            "A"
+          ]
+        },
+        {
+          "label": "Email next steps; review within 2 business days; decline letter within 30 days",
+          "builds": [
+            "D"
+          ]
+        }
+      ],
+      "majority": true,
+      "pin": "Outcome copy? Title, explanation, email follow-up timing, reference number."
+    },
+    {
+      "fork": "F10",
+      "line": 28,
+      "quote": "",
+      "question": "When does validation run?",
+      "options": [
+        {
+          "label": "On Continue/Submit per step",
+          "builds": [
+            "A",
+            "E"
+          ]
+        },
+        {
+          "label": "On Continue/Submit per step, inline messages, focus first error",
+          "builds": [
+            "C",
+            "D"
+          ]
+        },
+        {
+          "label": "On blur and on Continue; first error field focused",
+          "builds": [
+            "B"
+          ]
+        }
+      ],
+      "majority": true,
+      "pin": "When does validation run? On Continue/Submit per step."
+    },
+    {
+      "fork": "F11",
+      "line": 30,
+      "quote": "",
+      "question": "How is the form split?",
+      "options": [
+        {
+          "label": "4 steps: loan, about you, work/income, review",
+          "builds": [
+            "A",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "label": "4 steps: loan, about you, work/income, review+consent, with progress bar",
+          "builds": [
+            "B",
+            "E"
+          ]
+        }
+      ],
+      "majority": true,
+      "pin": "How is the form split? 4 steps: loan, about you, work/income, review."
+    },
+    {
+      "fork": "F12",
+      "line": 26,
+      "quote": "",
+      "question": "Status options?",
+      "options": [
+        {
+          "label": "Full-time, part-time, self-employed, retired, unemployed, student",
+          "builds": [
+            "A",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "label": "Employed, Self-employed, Retired, Student, Not employed",
+          "builds": [
+            "B"
+          ]
+        }
+      ],
+      "majority": true,
+      "pin": "Status options? Full-time, part-time, self-employed, retired, unemployed, student."
+    },
+    {
+      "fork": "F13",
+      "line": 26,
+      "quote": "",
+      "question": "Income limits?",
+      "options": [
+        {
+          "label": "0 to $10,000,000",
+          "builds": [
+            "A",
+            "B",
+            "D"
+          ]
+        },
+        {
+          "label": "Under $10,000,000; zero allowed",
+          "builds": [
+            "C"
+          ]
+        },
+        {
+          "label": "0 to $10,000,000; unemployed allowed to submit",
+          "builds": [
+            "E"
+          ]
+        }
+      ],
+      "majority": true,
+      "pin": "Income limits? 0 to $10,000,000."
+    },
+    {
+      "fork": "F14",
+      "line": 28,
+      "quote": "",
+      "question": "How are errors shown?",
+      "options": [
+        {
+          "label": "Red inline message under field, red border",
+          "builds": [
+            "B",
+            "D"
+          ]
+        },
+        {
+          "label": "Inline messages, red borders, summary count, focus first error",
+          "builds": [
+            "A"
+          ]
+        }
+      ],
+      "majority": true,
+      "pin": "How are errors shown? Red inline message under field, red border."
+    },
+    {
+      "fork": "F15",
+      "line": 31,
+      "quote": "",
+      "question": "Does saved data expire?",
+      "options": [
+        {
+          "label": "Never expires; cleared only on starting new application",
+          "builds": [
+            "A",
+            "C"
+          ]
+        },
+        {
+          "label": "Never expires",
+          "builds": [
+            "B"
+          ]
+        }
+      ],
+      "majority": true,
+      "pin": "Does saved data expire? Never expires; cleared only on starting new application."
+    },
+    {
+      "fork": "F16",
+      "line": 32,
+      "quote": "",
+      "question": "Cost with invalid amount?",
+      "options": [
+        {
+          "label": "Prompt to enter amount in range",
+          "builds": [
+            "A"
+          ]
+        },
+        {
+          "label": "Placeholder prompt instead of numbers",
+          "builds": [
+            "D"
+          ]
+        }
+      ],
+      "majority": false,
+      "pin": "Cost with invalid amount? [decide: Prompt to enter amount in range / Placeholder prompt instead of numbers]."
+    },
+    {
+      "fork": "F17",
+      "line": 19,
+      "quote": "",
+      "question": "Age check?",
+      "options": [
+        {
+          "label": "Must be 18+, reject age over 120",
+          "builds": [
+            "A",
+            "B",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "label": "Must be 18+, reject over 120",
+          "builds": [
+            "C"
+          ]
+        }
+      ],
+      "majority": true,
+      "pin": "Age check? Must be 18+, reject age over 120."
+    },
+    {
+      "fork": "F18",
+      "line": null,
+      "quote": "",
+      "question": "What happens with invalid input (letters in a number field, a negative amount)?",
+      "options": [
+        {
+          "label": "Moves on to another step",
+          "builds": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "label": "Blocked, with inline field errors",
+          "builds": [
+            "E"
+          ]
+        }
+      ],
+      "majority": true,
+      "pin": "What happens with invalid input (letters in a number field, a negative amount)? Moves on to another step."
+    },
+    {
+      "fork": "F19",
+      "line": null,
+      "quote": "",
+      "question": "What does the user see after a complete, plausible submission?",
+      "options": [
+        {
+          "label": "Moves on to another step",
+          "builds": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "label": "No submit control found",
+          "builds": [
+            "E"
+          ]
+        }
+      ],
+      "majority": true,
+      "pin": "What does the user see after a complete, plausible submission? Moves on to another step."
+    },
+    {
+      "fork": "F20",
+      "line": 23,
+      "quote": "",
+      "question": "Default amount?",
+      "options": [
+        {
+          "label": "Prefilled $5,000",
+          "builds": [
+            "A",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "label": "Prefilled $10,000",
+          "builds": [
+            "B",
+            "C"
+          ]
+        }
+      ],
+      "majority": true,
+      "pin": "Default amount? Prefilled $5,000."
+    },
+    {
+      "fork": "F21",
+      "line": 25,
+      "quote": "",
+      "question": "Email validation?",
+      "options": [
+        {
+          "label": "Simple x@y.z pattern",
+          "builds": [
+            "A",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "label": "Simple pattern x@y.zz",
+          "builds": [
+            "B",
+            "E"
+          ]
+        }
+      ],
+      "majority": true,
+      "pin": "Email validation? Simple x@y.z pattern."
+    },
+    {
+      "fork": "F22",
+      "line": 32,
+      "quote": "",
+      "question": "Is the cost an estimate?",
+      "options": [
+        {
+          "label": "Labeled estimate dependent on credit check",
+          "builds": [
+            "B",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "label": "Estimate only, final rate depends on credit check",
+          "builds": [
+            "C"
+          ]
+        }
+      ],
+      "majority": true,
+      "pin": "Is the cost an estimate? Labeled estimate dependent on credit check."
+    },
+    {
+      "fork": "F23",
+      "line": 32,
+      "quote": "",
+      "question": "What cost figures?",
+      "options": [
+        {
+          "label": "Monthly payment, APR, total interest, total repaid, live-updating",
+          "builds": [
+            "A",
+            "B",
+            "E"
+          ]
+        },
+        {
+          "label": "Monthly payment, APR, total interest, total repaid; live updating",
+          "builds": [
+            "C"
+          ]
+        }
+      ],
+      "majority": true,
+      "pin": "What cost figures? Monthly payment, APR, total interest, total repaid, live-updating."
+    },
+    {
+      "fork": "F24",
+      "line": 26,
+      "quote": "",
+      "question": "When is employer required?",
+      "options": [
+        {
+          "label": "Only for employed statuses",
+          "builds": [
+            "A",
+            "B",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "label": "Only for employed statuses",
+          "builds": [
+            "C"
+          ]
+        }
+      ],
+      "majority": true,
+      "pin": "When is employer required? Only for employed statuses."
+    },
+    {
+      "fork": "F25",
+      "line": 23,
+      "quote": "",
+      "question": "How is amount chosen?",
+      "options": [
+        {
+          "label": "Number input, step $100",
+          "builds": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "label": "Numeric text field",
+          "builds": [
+            "D",
+            "E"
+          ]
+        }
+      ],
+      "majority": true,
+      "pin": "How is amount chosen? Number input, step $100."
+    },
+    {
+      "fork": "F26",
+      "line": 29,
+      "quote": "",
+      "question": "Reference number?",
+      "options": [
+        {
+          "label": "Random FL-XXXXXX",
+          "builds": [
+            "A",
+            "B",
+            "D"
+          ]
+        },
+        {
+          "label": "FL- plus 6 random chars",
+          "builds": [
+            "C",
+            "E"
+          ]
+        }
+      ],
+      "majority": true,
+      "pin": "Reference number? Random FL-XXXXXX."
+    }
+  ]
+}

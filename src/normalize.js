@@ -55,8 +55,13 @@ export function keyTokens(key) {
     const t = syn[raw] ?? syn[stem(raw)] ?? stem(raw);
     if (t && !STOP.has(t)) out.add(t);
   }
-  return [...out].sort();
+  // Namespace words ("loan.", "pricing.", ".table") say where a decision lives, not what it is.
+  const core = [...out].filter((t) => !NAMESPACE.has(t));
+  return (core.length ? core : [...out]).sort();
 }
+
+/** Tokens that only group a key, dropped unless nothing else is left. */
+export const NAMESPACE = new Set(['loan', 'app', 'application', 'cost', 'pricing', 'price', 'form', 'ui', 'ux', 'flow', 'table', 'config', 'setting', 'value', 'rule', 'policy', 'behavior', 'behaviour', 'logic', 'field', 'input', 'screen', 'general', 'product', 'feature']);
 
 /**
  * Canonical key string: sorted canonical tokens joined by dots.

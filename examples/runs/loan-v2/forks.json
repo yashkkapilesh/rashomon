@@ -110,7 +110,7 @@
   "forks": [
     {
       "id": "F1",
-      "key": "loan.option.purpose",
+      "key": "option.purpose",
       "question": "Which loan purposes can be chosen?",
       "category": "data",
       "severity": "low",

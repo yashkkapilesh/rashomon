@@ -98,7 +98,13 @@ export function clusterForks(builds, o = {}) {
         let bestSim = threshold;
         clusters.forEach((c, i) => {
           if (c.entries.some((e) => e.b === bi)) return;
-          const sim = jaccard(toks, c.toks);
+          let sim = jaccard(toks, c.toks);
+          // Same PRD line and a similar question: the same decision under a different key.
+          if (sim < bestSim && a.prdLine && c.entries.some((e) => e.a.prdLine === a.prdLine)) {
+            const q = keyTokens(a.question);
+            const qs = Math.max(...c.entries.filter((e) => e.a.prdLine === a.prdLine).map((e) => jaccard(q, keyTokens(e.a.question))));
+            if (qs >= 0.5) sim = Math.max(sim, qs);
+          }
           if (sim >= bestSim && (sim > bestSim || best < 0)) [best, bestSim] = [i, sim];
         });
         if (best >= 0) ci = best;

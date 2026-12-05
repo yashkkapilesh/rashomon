@@ -1,0 +1,455 @@
+{
+ "version": 1,
+ "assumptions": [
+  {
+   "key": "loan.amount.minimum",
+   "question": "Smallest loan?",
+   "choice": "$1,000 minimum with inline error",
+   "value": "1000",
+   "prd_line": 23,
+   "prd_quote": "1. The applicant chooses how much they want to borrow.",
+   "category": "validation",
+   "severity": "high"
+  },
+  {
+   "key": "loan.amount.maximum",
+   "question": "Largest loan?",
+   "choice": "$50,000 maximum with inline error",
+   "value": "50000",
+   "prd_line": 23,
+   "prd_quote": "1. The applicant chooses how much they want to borrow.",
+   "category": "validation",
+   "severity": "high"
+  },
+  {
+   "key": "loan.amount.increment",
+   "question": "Amount granularity?",
+   "choice": "Multiples of $100",
+   "value": "100",
+   "prd_line": 23,
+   "prd_quote": "1. The applicant chooses how much they want to borrow.",
+   "category": "validation",
+   "severity": "medium"
+  },
+  {
+   "key": "loan.amount.default",
+   "question": "Default amount?",
+   "choice": "Prefilled $5,000",
+   "value": "5000",
+   "prd_line": 23,
+   "prd_quote": "1. The applicant chooses how much they want to borrow.",
+   "category": "data",
+   "severity": "low"
+  },
+  {
+   "key": "loan.amount.input",
+   "question": "Input control?",
+   "choice": "Numeric text field",
+   "value": "number field",
+   "prd_line": 23,
+   "prd_quote": "1. The applicant chooses how much they want to borrow.",
+   "category": "behavior",
+   "severity": "low"
+  },
+  {
+   "key": "loan.term.options",
+   "question": "Which terms?",
+   "choice": "12, 24, 36, 48, 60 months",
+   "value": "12-60 months",
+   "prd_line": 24,
+   "prd_quote": "2. The applicant chooses a repayment term.",
+   "category": "data",
+   "severity": "high"
+  },
+  {
+   "key": "loan.term.default",
+   "question": "Default term?",
+   "choice": "36 months",
+   "value": "36",
+   "prd_line": 24,
+   "prd_quote": "2. The applicant chooses a repayment term.",
+   "category": "data",
+   "severity": "low"
+  },
+  {
+   "key": "loan.term.control",
+   "question": "Term control?",
+   "choice": "Dropdown",
+   "value": "dropdown",
+   "prd_line": 24,
+   "prd_quote": "2. The applicant chooses a repayment term.",
+   "category": "cosmetic",
+   "severity": "low"
+  },
+  {
+   "key": "cost.apr",
+   "question": "What rate?",
+   "choice": "Fixed made-up APR tiered by amount: 11.99/9.99/8.99%",
+   "value": "tiered",
+   "prd_line": 32,
+   "prd_quote": "10. Show the applicant what the loan will cost them.",
+   "category": "data",
+   "severity": "high"
+  },
+  {
+   "key": "cost.fees",
+   "question": "Fees?",
+   "choice": "No origination fees",
+   "value": "none",
+   "prd_line": 32,
+   "prd_quote": "10. Show the applicant what the loan will cost them.",
+   "category": "data",
+   "severity": "medium"
+  },
+  {
+   "key": "cost.formula",
+   "question": "How cost computed?",
+   "choice": "Standard amortization; monthly, total interest, total repaid",
+   "value": "amortized",
+   "prd_line": 32,
+   "prd_quote": "10. Show the applicant what the loan will cost them.",
+   "category": "behavior",
+   "severity": "medium"
+  },
+  {
+   "key": "cost.disclaimer",
+   "question": "Estimate disclaimer?",
+   "choice": "Shown as estimate dependent on credit check",
+   "value": "yes",
+   "prd_line": 32,
+   "prd_quote": "10. Show the applicant what the loan will cost them.",
+   "category": "copy",
+   "severity": "medium"
+  },
+  {
+   "key": "cost.live",
+   "question": "Cost updates live?",
+   "choice": "Recalculates on every amount/term change",
+   "value": "yes",
+   "prd_line": 32,
+   "prd_quote": "10. Show the applicant what the loan will cost them.",
+   "category": "behavior",
+   "severity": "medium"
+  },
+  {
+   "key": "cost.invalid",
+   "question": "Cost when amount invalid?",
+   "choice": "Placeholder prompt instead of numbers",
+   "value": "placeholder",
+   "prd_line": 32,
+   "prd_quote": "10. Show the applicant what the loan will cost them.",
+   "category": "empty",
+   "severity": "low"
+  },
+  {
+   "key": "flow.steps",
+   "question": "Single page or steps?",
+   "choice": "4 steps: loan, about you, employment, review",
+   "value": "4 steps",
+   "prd_line": 30,
+   "prd_quote": "8. The application should feel quick; long forms lose people.",
+   "category": "flow",
+   "severity": "high"
+  },
+  {
+   "key": "flow.progress",
+   "question": "Show progress?",
+   "choice": "Step X of 4 plus bar",
+   "value": "yes",
+   "prd_line": 30,
+   "prd_quote": "8. The application should feel quick; long forms lose people.",
+   "category": "cosmetic",
+   "severity": "low"
+  },
+  {
+   "key": "flow.back",
+   "question": "Can go back?",
+   "choice": "Back button keeps data",
+   "value": "yes",
+   "prd_line": 30,
+   "prd_quote": "8. The application should feel quick; long forms lose people.",
+   "category": "flow",
+   "severity": "medium"
+  },
+  {
+   "key": "flow.review",
+   "question": "Review screen?",
+   "choice": "Summary before submit, consent there",
+   "value": "yes",
+   "prd_line": 27,
+   "prd_quote": "5. The applicant must accept the credit check consent before submitting.",
+   "category": "flow",
+   "severity": "medium"
+  },
+  {
+   "key": "name.rule",
+   "question": "Full name rule?",
+   "choice": "At least two words",
+   "value": "2 words",
+   "prd_line": 25,
+   "prd_quote": "3. We collect the applicant's personal details: full name, date of birth, email and phone.",
+   "category": "validation",
+   "severity": "medium"
+  },
+  {
+   "key": "dob.age",
+   "question": "Age check?",
+   "choice": "Under 18 blocked with error",
+   "value": "18",
+   "prd_line": 19,
+   "prd_quote": "First-time borrowers in the US, aged 18 and over, applying on a phone or a laptop.",
+   "category": "validation",
+   "severity": "high"
+  },
+  {
+   "key": "dob.max",
+   "question": "Max age?",
+   "choice": "Over 120 treated as invalid",
+   "value": "120",
+   "prd_line": 25,
+   "prd_quote": "3. We collect the applicant's personal details: full name, date of birth, email and phone.",
+   "category": "validation",
+   "severity": "low"
+  },
+  {
+   "key": "email.format",
+   "question": "Email validation?",
+   "choice": "Simple x@y.z pattern",
+   "value": "regex",
+   "prd_line": 25,
+   "prd_quote": "3. We collect the applicant's personal details: full name, date of birth, email and phone.",
+   "category": "validation",
+   "severity": "medium"
+  },
+  {
+   "key": "phone.format",
+   "question": "Phone validation?",
+   "choice": "10-digit US, optional leading 1, any formatting",
+   "value": "10 digits",
+   "prd_line": 25,
+   "prd_quote": "3. We collect the applicant's personal details: full name, date of birth, email and phone.",
+   "category": "validation",
+   "severity": "medium"
+  },
+  {
+   "key": "emp.status.options",
+   "question": "Employment options?",
+   "choice": "Full-time, Part-time, Self-employed, Retired, Student, Unemployed",
+   "value": "6 options",
+   "prd_line": 26,
+   "prd_quote": "4. We collect employment and income information so underwriting can assess affordability.",
+   "category": "data",
+   "severity": "high"
+  },
+  {
+   "key": "emp.employer",
+   "question": "Employer required?",
+   "choice": "Only for employed/self-employed",
+   "value": "conditional",
+   "prd_line": 26,
+   "prd_quote": "4. We collect employment and income information so underwriting can assess affordability.",
+   "category": "validation",
+   "severity": "medium"
+  },
+  {
+   "key": "income.period",
+   "question": "Income period?",
+   "choice": "Annual gross USD",
+   "value": "annual",
+   "prd_line": 26,
+   "prd_quote": "4. We collect employment and income information so underwriting can assess affordability.",
+   "category": "data",
+   "severity": "medium"
+  },
+  {
+   "key": "income.limits",
+   "question": "Income bounds?",
+   "choice": "0 to 10,000,000",
+   "value": "0-10M",
+   "prd_line": 26,
+   "prd_quote": "4. We collect employment and income information so underwriting can assess affordability.",
+   "category": "validation",
+   "severity": "low"
+  },
+  {
+   "key": "housing.field",
+   "question": "Extra affordability fields?",
+   "choice": "Housing status collected",
+   "value": "yes",
+   "prd_line": 26,
+   "prd_quote": "4. We collect employment and income information so underwriting can assess affordability.",
+   "category": "data",
+   "severity": "medium"
+  },
+  {
+   "key": "consent.copy",
+   "question": "Consent wording?",
+   "choice": "Checkbox: agree Fernleaf may perform a credit check",
+   "value": "checkbox",
+   "prd_line": 27,
+   "prd_quote": "5. The applicant must accept the credit check consent before submitting.",
+   "category": "copy",
+   "severity": "high"
+  },
+  {
+   "key": "consent.default",
+   "question": "Consent default?",
+   "choice": "Unchecked, error if submitting without it",
+   "value": "unchecked",
+   "prd_line": 27,
+   "prd_quote": "5. The applicant must accept the credit check consent before submitting.",
+   "category": "validation",
+   "severity": "high"
+  },
+  {
+   "key": "validation.timing",
+   "question": "When to validate?",
+   "choice": "On Continue per step; errors cleared on edit",
+   "value": "on continue",
+   "prd_line": 28,
+   "prd_quote": "6. The form validates input and tells the applicant what to fix.",
+   "category": "behavior",
+   "severity": "medium"
+  },
+  {
+   "key": "validation.display",
+   "question": "How errors shown?",
+   "choice": "Inline red text under field, scroll to first",
+   "value": "inline",
+   "prd_line": 28,
+   "prd_quote": "6. The form validates input and tells the applicant what to fix.",
+   "category": "error",
+   "severity": "medium"
+  },
+  {
+   "key": "outcome.decision",
+   "question": "How outcome decided?",
+   "choice": "Simulated: decline if income<12k or DTI>40%, review if >25%, else approve",
+   "value": "simulated DTI",
+   "prd_line": 29,
+   "prd_quote": "7. After submitting, the applicant sees the outcome of their application.",
+   "category": "behavior",
+   "severity": "high"
+  },
+  {
+   "key": "outcome.states",
+   "question": "What outcomes?",
+   "choice": "Approved, under review, declined",
+   "value": "3 states",
+   "prd_line": 29,
+   "prd_quote": "7. After submitting, the applicant sees the outcome of their application.",
+   "category": "copy",
+   "severity": "high"
+  },
+  {
+   "key": "outcome.reference",
+   "question": "Reference number?",
+   "choice": "Random FL-###### shown",
+   "value": "yes",
+   "prd_line": 29,
+   "prd_quote": "7. After submitting, the applicant sees the outcome of their application.",
+   "category": "data",
+   "severity": "low"
+  },
+  {
+   "key": "outcome.loading",
+   "question": "Submit delay?",
+   "choice": "1.2s submitting message",
+   "value": "1.2s",
+   "prd_line": 29,
+   "prd_quote": "7. After submitting, the applicant sees the outcome of their application.",
+   "category": "behavior",
+   "severity": "low"
+  },
+  {
+   "key": "outcome.after",
+   "question": "After result?",
+   "choice": "Button to start new application",
+   "value": "restart",
+   "prd_line": 29,
+   "prd_quote": "7. After submitting, the applicant sees the outcome of their application.",
+   "category": "flow",
+   "severity": "low"
+  },
+  {
+   "key": "outcome.followup_copy",
+   "question": "Follow-up promises?",
+   "choice": "Email next steps; review within 2 business days; decline letter within 30 days",
+   "value": "copy",
+   "prd_line": 29,
+   "prd_quote": "7. After submitting, the applicant sees the outcome of their application.",
+   "category": "copy",
+   "severity": "medium"
+  },
+  {
+   "key": "save.storage",
+   "question": "How progress saved?",
+   "choice": "localStorage on this device, every keystroke",
+   "value": "localStorage",
+   "prd_line": 31,
+   "prd_quote": "9. Applicants who leave halfway should not have to start over.",
+   "category": "stack",
+   "severity": "high"
+  },
+  {
+   "key": "save.resume",
+   "question": "Resume UX?",
+   "choice": "Auto-resume at saved step with banner and Start over link",
+   "value": "auto",
+   "prd_line": 31,
+   "prd_quote": "9. Applicants who leave halfway should not have to start over.",
+   "category": "flow",
+   "severity": "medium"
+  },
+  {
+   "key": "save.clear",
+   "question": "When saved data cleared?",
+   "choice": "On submit or Start over",
+   "value": "on submit",
+   "prd_line": 31,
+   "prd_quote": "9. Applicants who leave halfway should not have to start over.",
+   "category": "security",
+   "severity": "medium"
+  },
+  {
+   "key": "save.pii",
+   "question": "PII stored unencrypted locally?",
+   "choice": "Yes, plain localStorage",
+   "value": "yes",
+   "prd_line": 31,
+   "prd_quote": "9. Applicants who leave halfway should not have to start over.",
+   "category": "security",
+   "severity": "medium"
+  },
+  {
+   "key": "stack.vanilla",
+   "question": "Technology?",
+   "choice": "Vanilla HTML/CSS/JS single file",
+   "value": "vanilla",
+   "prd_line": 30,
+   "prd_quote": "8. The application should feel quick; long forms lose people.",
+   "category": "stack",
+   "severity": "low"
+  },
+  {
+   "key": "cosmetic.brand",
+   "question": "Branding?",
+   "choice": "Green Fernleaf header, system font",
+   "value": "green",
+   "prd_line": 30,
+   "prd_quote": "8. The application should feel quick; long forms lose people.",
+   "category": "cosmetic",
+   "severity": "low"
+  },
+  {
+   "key": "access.currency",
+   "question": "Currency/locale?",
+   "choice": "USD, en-US formatting",
+   "value": "USD",
+   "prd_line": 19,
+   "prd_quote": "First-time borrowers in the US, aged 18 and over, applying on a phone or a laptop.",
+   "category": "data",
+   "severity": "low"
+  }
+ ]
+}
