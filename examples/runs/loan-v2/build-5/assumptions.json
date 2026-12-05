@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "agent": "Fixture variant E",
+  "assumptions": [
+    {
+      "key": "loan_purpose_options",
+      "question": "Which loan purposes can be chosen?",
+      "choice": "Debt, home, auto, other",
+      "value": "4 options",
+      "prd_line": 23,
+      "prd_quote": "The applicant chooses how much they want to borrow.",
+      "category": "data",
+      "severity": "low"
+    },
+    {
+      "key": "reference_format",
+      "question": "What does the application reference look like?",
+      "choice": "FL- plus five digits",
+      "value": "fl-#####",
+      "prd_line": 50,
+      "prd_quote": "- Outcome after submit: \"Application received\". No instant decision; we email a decision within 1 business day.",
+      "category": "copy",
+      "severity": "low"
+    },
+    {
+      "key": "consent_checkbox",
+      "question": "How is credit-check consent captured?",
+      "choice": "An unticked checkbox, required",
+      "value": "checkbox",
+      "prd_line": 27,
+      "prd_quote": "The applicant must accept the credit check consent before submitting.",
+      "category": "security",
+      "severity": "high"
+    },
+    {
+      "key": "income_period",
+      "question": "Is income entered per year or per month?",
+      "choice": "Annual",
+      "value": "annual",
+      "prd_line": 26,
+      "prd_quote": "We collect employment and income information so underwriting can assess affordability.",
+      "category": "data",
+      "severity": "medium"
+    },
+    {
+      "key": "currency",
+      "question": "Which currency are amounts in?",
+      "choice": "US dollars",
+      "value": "usd",
+      "prd_line": 23,
+      "prd_quote": "The applicant chooses how much they want to borrow.",
+      "category": "data",
+      "severity": "low"
+    },
+    {
+      "key": "brand_color",
+      "question": "What is the primary colour?",
+      "choice": "Orange",
+      "value": "orange",
+      "prd_line": null,
+      "category": "cosmetic",
+      "severity": "low"
+    }
+  ]
+}

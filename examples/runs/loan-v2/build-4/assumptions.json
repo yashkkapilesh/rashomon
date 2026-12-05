@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "agent": "Fixture variant D",
+  "assumptions": [
+    {
+      "key": "loan.purpose.options",
+      "question": "Which loan purposes can be chosen?",
+      "choice": "Debt consolidation, home improvement, major purchase, other",
+      "value": "4 options",
+      "prd_line": 23,
+      "prd_quote": "The applicant chooses how much they want to borrow.",
+      "category": "data",
+      "severity": "low"
+    },
+    {
+      "key": "consent.checkbox",
+      "question": "How is credit-check consent captured?",
+      "choice": "An unticked checkbox, required",
+      "value": "checkbox",
+      "prd_line": 27,
+      "prd_quote": "The applicant must accept the credit check consent before submitting.",
+      "category": "security",
+      "severity": "high"
+    },
+    {
+      "key": "income.period",
+      "question": "Is income entered per year or per month?",
+      "choice": "Annual",
+      "value": "annual",
+      "prd_line": 26,
+      "prd_quote": "We collect employment and income information so underwriting can assess affordability.",
+      "category": "data",
+      "severity": "medium"
+    },
+    {
+      "key": "currency",
+      "question": "Which currency are amounts in?",
+      "choice": "US dollars",
+      "value": "usd",
+      "prd_line": 23,
+      "prd_quote": "The applicant chooses how much they want to borrow.",
+      "category": "data",
+      "severity": "low"
+    },
+    {
+      "key": "brand.color",
+      "question": "What is the primary colour?",
+      "choice": "Lime on near-black",
+      "value": "lime on black",
+      "prd_line": null,
+      "category": "cosmetic",
+      "severity": "low"
+    }
+  ]
+}

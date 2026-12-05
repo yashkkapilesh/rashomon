@@ -1,0 +1,6 @@
+{
+  "name": "rashomon",
+  "description": "Same PRD. Five agents. Five different products. rashomon gives one PRD to N coding agents, collects every decision the spec left open, probes each build in an offline sandbox, and scores Spec Entropy (0-100) with a ranked fork list and a PRD patch that pins each fork. Local, BYOK, keyless via Claude Code.",
+  "topics": ["product-management", "prd", "requirements", "ai-agents", "llm", "spec", "ambiguity", "playwright", "claude-code", "mcp", "n-version-programming", "cli"],
+  "homepage": ""
+}

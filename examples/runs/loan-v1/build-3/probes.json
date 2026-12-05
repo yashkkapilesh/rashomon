@@ -1,0 +1,14 @@
+{
+  "viewport": {
+    "width": 480,
+    "height": 720
+  },
+  "pageErrors": 0,
+  "dialogs": 2,
+  "outcomes": {
+    "first-screen": "single-form",
+    "empty-submit": "alert-dialog",
+    "invalid-input": "alert-dialog",
+    "valid-submit": "decision-declined"
+  }
+}

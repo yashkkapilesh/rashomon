@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Borrow with Fernleaf | Fernleaf Credit</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Verdana, sans-serif;background:#fff7f0;color:#3a2414}
+header{background:#e8641a;color:#fff;padding:12px 18px}
+header b{font-size:18px;letter-spacing:0}
+main{max-width:460px;margin:0 auto;padding:16px 18px;background:#fff7f0;border-radius:6px;}
+h1{font-size:22px;margin:0 0 6px;font-weight:700}
+.sub{margin:0 0 18px;color:#7a5a44}
+.f{display:block;margin:0 0 10px}
+.f span{display:block;font-size:14px;margin-bottom:4px;font-weight:600}
+.f em{font-weight:400;color:#7a5a44;font-style:normal}
+input,select{width:100%;padding:9px 10px;font-size:16px;border:1px solid #e3c3a8;border-radius:2px;background:#fff;color:#111}
+[aria-invalid=true]{border-color:#c0262d;outline:2px solid #f3c1c1}
+.err{display:block;color:#b3261e;font-size:13px;min-height:0}
+.c{display:flex;gap:8px;align-items:center;margin:8px 0 4px;font-size:14px}
+.c input{width:auto}
+.btn{background:#e8641a;color:#fff;border:0;padding:14px 20px;font-size:16px;font-weight:700;border-radius:6px;cursor:pointer;width:100%;margin-top:12px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.ghost{background:none;border:1px solid #e3c3a8;padding:13px 18px;border-radius:6px;font-size:16px;margin-top:12px}
+.nav{display:flex;gap:8px;justify-content:space-between}
+fieldset{border:0;padding:0;margin:0}
+legend{font-size:13px;color:#7a5a44;margin-bottom:12px}
+.summary{background:#fdecea;color:#7a1712;padding:10px 12px;border-radius:6px;margin:0 0 14px;font-size:14px}
+.est{font-size:14px;color:#7a5a44;background:#ffe9d6;padding:10px;border-radius:6px}
+.result{padding:18px;border-radius:6px;background:#ffe9d6}
+.result h2{margin:0 0 6px}
+#intro{padding:8px 0}
+</style>
+</head>
+<body>
+<header><b>Fernleaf Credit</b></header>
+<main>
+
+<form id="app" novalidate>
+<h1>Borrow with Fernleaf</h1>
+<p class="sub">One page. About five minutes.</p>
+
+<fieldset class="step" data-step="0"><label class="f"><span>Loan amount</span><input id="amount" name="amount" type="number"><small class="err" id="amount-err"></small></label><label class="f"><span>Loan term (months)</span><select id="term" name="term"><option value="">Choose…</option><option value="12">12</option><option value="24">24</option><option value="36">36</option><option value="48">48</option><option value="60">60</option></select><small class="err" id="term-err"></small></label><label class="f"><span>Loan purpose</span><select id="purpose" name="purpose"><option value="">Choose…</option><option value="Debt">Debt</option><option value="Home">Home</option><option value="Auto">Auto</option><option value="Other">Other</option></select><small class="err" id="purpose-err"></small></label><label class="f"><span>Full name</span><input id="name" name="name" type="text"><small class="err" id="name-err"></small></label><label class="f"><span>Date of birth</span><input id="dob" name="dob" type="date"><small class="err" id="dob-err"></small></label><label class="f"><span>Email</span><input id="email" name="email" type="email"><small class="err" id="email-err"></small></label><label class="f"><span>Phone</span><input id="phone" name="phone" type="tel"><small class="err" id="phone-err"></small></label><label class="f"><span>Employment status</span><select id="employment" name="employment"><option value="">Choose…</option><option value="Employed full-time">Employed full-time</option><option value="Employed part-time">Employed part-time</option><option value="Self-employed">Self-employed</option><option value="Retired">Retired</option><option value="Student">Student</option></select><small class="err" id="employment-err"></small></label><label class="f"><span>Annual income</span><input id="income" name="income" type="number"><small class="err" id="income-err"></small></label><label class="c"><input type="checkbox" id="consent" name="consent"> I agree to a credit check</label><small class="err" id="consent-err"></small></fieldset>
+<button type="submit" id="go" class="btn">Submit</button>
+</form>
+<div id="out" class="result" hidden><h2 id="out-h"></h2><p id="out-p"></p></div>
+</main>
+<script>
+(function () {
+  var C = {"min":1000,"max":50000,"minAge":18,"incomeRequired":true,"validation":"inline","layout":"single","decision":"pending","ratio":0.5,"persist":false,"submit":"Submit","pending":["Application received","Thank you. We will email you a decision within 1 business day. Reference FL-20481."],"approved":["Approved","Your loan is approved. Check your email for the agreement."],"declined":["Not approved","We cannot offer you a loan right now."],"phone":true,"employment":true,"apr":6.9};
+  var form = document.getElementById('app');
+  if (C.validation === 'native') form.removeAttribute('novalidate');
+  var step = 0;
+  var steps = form.querySelectorAll('.step');
+  var go = document.getElementById('go');
+  var KEY = 'fernleaf-draft';
+  function el(id) { return document.getElementById(id); }
+  function val(id) { var e = el(id); return e ? e.value.trim() : null; }
+  function age(d) { var b = new Date(d), n = new Date(); var a = n.getFullYear() - b.getFullYear(); if (n < new Date(n.getFullYear(), b.getMonth(), b.getDate())) a--; return a; }
+  function checks(scope) {
+    var errs = [];
+    function need(id, ok, msg) { var e = el(id); if (!e || (scope && !scope.contains(e))) return; if (!ok) errs.push([id, msg]); }
+    var amt = Number(val('amount'));
+    need('amount', val('amount') !== '' && amt >= C.min && amt <= C.max, 'Enter an amount between $' + C.min.toLocaleString() + ' and $' + C.max.toLocaleString() + '.');
+    need('term', !!val('term'), 'Choose a term.');
+    need('purpose', !!val('purpose'), 'Choose what the loan is for.');
+    need('name', (val('name') || '').length > 1, 'Enter your full name.');
+    need('dob', !!val('dob') && age(val('dob')) >= C.minAge && age(val('dob')) < 120, 'You must be ' + C.minAge + ' or older.');
+    need('email', /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val('email') || ''), 'Enter a valid email address.');
+    if (C.phone) need('phone', /^[0-9 ()+-]{7,}$/.test(val('phone') || ''), 'Enter a valid phone number.');
+    if (C.employment) need('employment', !!val('employment'), 'Choose your employment status.');
+    var inc = val('income');
+    need('income', C.incomeRequired ? Number(inc) > 0 : (inc === '' || Number(inc) >= 0), 'Enter your annual income.');
+    need('consent', el('consent') && el('consent').checked, 'You must agree to the credit check.');
+    return errs;
+  }
+  function clear() {
+    form.querySelectorAll('[aria-invalid]').forEach(function (e) { e.removeAttribute('aria-invalid'); });
+    form.querySelectorAll('.err').forEach(function (e) { e.textContent = ''; });
+    var s = el('summary'); if (s) s.hidden = true;
+  }
+  function show(errs) {
+    clear();
+    if (!errs.length) return true;
+    if (C.validation === 'inline') {
+      errs.forEach(function (x) { el(x[0]).setAttribute('aria-invalid', 'true'); el(x[0] + '-err').textContent = x[1]; });
+    } else if (C.validation === 'summary') {
+      var s = el('summary'); s.hidden = false; s.textContent = 'Please fix ' + errs.length + ' field' + (errs.length > 1 ? 's' : '') + ' before continuing.';
+    } else if (C.validation === 'alert') {
+      alert('Please complete all required fields correctly.');
+    }
+    return false;
+  }
+  function save() { if (!C.persist) return; var d = {}; form.querySelectorAll('input,select').forEach(function (e) { if (e.id && e.type !== 'checkbox') d[e.id] = e.value; }); try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} }
+  function load() { if (!C.persist) return; try { var d = JSON.parse(localStorage.getItem(KEY) || '{}'); Object.keys(d).forEach(function (k) { if (el(k)) el(k).value = d[k]; }); } catch (e) {} }
+  function decide() {
+    var amt = Number(val('amount')), inc = Number(val('income') || 0);
+    form.hidden = true; el('out').hidden = false;
+    if (C.decision === 'pending') { el('out-h').textContent = C.pending[0]; el('out-p').textContent = C.pending[1]; }
+    else if (inc > 0 && amt <= inc * C.ratio) { el('out-h').textContent = C.approved[0]; el('out-p').textContent = C.approved[1]; }
+    else { el('out-h').textContent = C.declined[0]; el('out-p').textContent = C.declined[1]; }
+    try { localStorage.removeItem(KEY); } catch (e) {}
+  }
+  function render() {
+    steps.forEach(function (s, i) { s.hidden = i !== step; });
+    if (C.layout === 'stepper') { go.textContent = step === steps.length - 1 ? C.submit : 'Continue'; el('back').hidden = step === 0; }
+  }
+  if (C.layout === 'stepper') el('back').addEventListener('click', function () { step = Math.max(0, step - 1); render(); });
+  if (C.layout === 'intro') el('start').addEventListener('click', function () { el('intro').hidden = true; form.hidden = false; });
+  form.addEventListener('input', function () { save(); if (C.validation === 'disabled') go.disabled = checks().length > 0; if (C.apr && el('est')) { var a = Number(val('amount')), t = Number(val('term')); if (a > 0 && t > 0) { var r = C.apr / 1200; el('est').textContent = 'Estimated APR from ' + C.apr + '%. About $' + Math.round(a * r / (1 - Math.pow(1 + r, -t))) + ' a month.'; } } });
+  form.addEventListener('change', function () { save(); if (C.validation === 'disabled') go.disabled = checks().length > 0; });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var scope = C.layout === 'stepper' ? steps[step] : null;
+    if (!show(checks(scope))) return;
+    if (C.layout === 'stepper' && step < steps.length - 1) { step++; render(); return; }
+    decide();
+  });
+  load(); render();
+})();
+</script>
+</body>
+</html>

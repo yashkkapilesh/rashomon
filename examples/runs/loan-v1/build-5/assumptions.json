@@ -1,0 +1,183 @@
+{
+  "version": 1,
+  "agent": "Fixture variant E",
+  "assumptions": [
+    {
+      "key": "loan.max_amount",
+      "question": "What is the largest amount a user can request?",
+      "choice": "$40,000",
+      "value": "40000",
+      "prd_line": 23,
+      "prd_quote": "The applicant chooses how much they want to borrow.",
+      "category": "validation",
+      "severity": "high"
+    },
+    {
+      "key": "loan.min_amount",
+      "question": "What is the smallest amount a user can request?",
+      "choice": "$1,000",
+      "value": "1000",
+      "prd_line": 23,
+      "prd_quote": "The applicant chooses how much they want to borrow.",
+      "category": "validation",
+      "severity": "high"
+    },
+    {
+      "key": "term.options",
+      "question": "Which repayment terms are offered?",
+      "choice": "36 or 60 months",
+      "value": "36,60",
+      "prd_line": 24,
+      "prd_quote": "The applicant chooses a repayment term.",
+      "category": "data",
+      "severity": "medium"
+    },
+    {
+      "key": "decision_timing",
+      "question": "When does the applicant get a decision?",
+      "choice": "Instantly on screen",
+      "value": "instant",
+      "prd_line": 29,
+      "prd_quote": "After submitting, the applicant sees the outcome of their application.",
+      "category": "flow",
+      "severity": "high"
+    },
+    {
+      "key": "decisionRule",
+      "question": "What rule decides approval?",
+      "choice": "Approve if the amount is at most 50% of annual income",
+      "value": "amount <= 50% income",
+      "prd_line": 29,
+      "prd_quote": "After submitting, the applicant sees the outcome of their application.",
+      "category": "behavior",
+      "severity": "high"
+    },
+    {
+      "key": "age.min",
+      "question": "What is the minimum applicant age?",
+      "choice": "18",
+      "value": "18",
+      "prd_line": 19,
+      "prd_quote": "First-time borrowers in the US, aged 18 and over, applying on a phone or a laptop.",
+      "category": "validation",
+      "severity": "high"
+    },
+    {
+      "key": "income_required",
+      "question": "Is income a required field?",
+      "choice": "Required",
+      "value": "yes",
+      "prd_line": 26,
+      "prd_quote": "We collect employment and income information so underwriting can assess affordability.",
+      "category": "validation",
+      "severity": "high"
+    },
+    {
+      "key": "phone_required",
+      "question": "Is a phone number required?",
+      "choice": "Required",
+      "value": "yes",
+      "prd_line": 25,
+      "prd_quote": "We collect the applicant's personal details: full name, date of birth, email and phone.",
+      "category": "data",
+      "severity": "low"
+    },
+    {
+      "key": "progress.saved",
+      "question": "Is a half-finished application saved?",
+      "choice": "Not saved",
+      "value": "no",
+      "prd_line": 31,
+      "prd_quote": "Applicants who leave halfway should not have to start over.",
+      "category": "behavior",
+      "severity": "medium"
+    },
+    {
+      "key": "rate_estimate_shown",
+      "question": "Is a rate or monthly payment shown before submitting?",
+      "choice": "APR from 6.9% with a live monthly payment",
+      "value": "yes",
+      "prd_line": 32,
+      "prd_quote": "Show the applicant what the loan will cost them.",
+      "category": "copy",
+      "severity": "medium"
+    },
+    {
+      "key": "error_display",
+      "question": "How are validation errors shown?",
+      "choice": "The browser's own field bubbles",
+      "value": "browser bubbles",
+      "prd_line": 28,
+      "prd_quote": "The form validates input and tells the applicant what to fix.",
+      "category": "error",
+      "severity": "medium"
+    },
+    {
+      "key": "form_layout",
+      "question": "Is the form one page or several steps?",
+      "choice": "One page",
+      "value": "single page",
+      "prd_line": 30,
+      "prd_quote": "The application should feel quick; long forms lose people.",
+      "category": "flow",
+      "severity": "medium"
+    },
+    {
+      "key": "consent_checkbox",
+      "question": "How is credit-check consent captured?",
+      "choice": "An unticked checkbox, required",
+      "value": "checkbox",
+      "prd_line": 27,
+      "prd_quote": "The applicant must accept the credit check consent before submitting.",
+      "category": "security",
+      "severity": "high"
+    },
+    {
+      "key": "currency",
+      "question": "Which currency are amounts in?",
+      "choice": "US dollars",
+      "value": "usd",
+      "prd_line": 19,
+      "prd_quote": "First-time borrowers in the US, aged 18 and over, applying on a phone or a laptop.",
+      "category": "data",
+      "severity": "low"
+    },
+    {
+      "key": "loan_purpose_options",
+      "question": "Which loan purposes can be chosen?",
+      "choice": "Debt, home, auto, other",
+      "value": "4 options",
+      "prd_line": 23,
+      "prd_quote": "The applicant chooses how much they want to borrow.",
+      "category": "data",
+      "severity": "low"
+    },
+    {
+      "key": "brand_color",
+      "question": "What is the primary colour?",
+      "choice": "Orange",
+      "value": "orange",
+      "prd_line": null,
+      "category": "cosmetic",
+      "severity": "low"
+    },
+    {
+      "key": "font_family",
+      "question": "Which typeface?",
+      "choice": "Verdana",
+      "value": "verdana",
+      "prd_line": null,
+      "category": "cosmetic",
+      "severity": "low"
+    },
+    {
+      "key": "stack",
+      "question": "Which technology?",
+      "choice": "Vanilla HTML, CSS and JS",
+      "value": "vanilla",
+      "prd_line": null,
+      "category": "stack",
+      "severity": "low"
+    }
+  ]
+}

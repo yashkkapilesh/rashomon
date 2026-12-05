@@ -1,0 +1,23 @@
+name: rashomon Spec Entropy gate
+description: Re-render a rashomon run folder and fail when Spec Entropy is above a threshold.
+branding:
+  icon: eye
+  color: red
+inputs:
+  run-dir:
+    description: Run folder with build-1..N (index.html + assumptions.json in each).
+    required: true
+  fail-over:
+    description: Fail when Spec Entropy is above this number (0-100).
+    default: '50'
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      with:
+        node-version: 22
+    - shell: bash
+      env:
+        RUN_DIR: ${{ inputs.run-dir }}
+        FAIL_OVER: ${{ inputs.fail-over }}
+      run: node "$GITHUB_ACTION_PATH/bin/rashomon.js" report "$RUN_DIR" --no-probe --no-png --no-color --fail-over "$FAIL_OVER"

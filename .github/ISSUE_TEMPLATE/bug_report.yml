@@ -1,0 +1,24 @@
+name: Bug report
+description: Something went wrong (wrong score, false finding, crash, MCP problem)
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include the command you ran and the output.
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: Minimal input
+      description: The smallest assumptions.json or run folder that reproduces it. Remove anything confidential first.
+      render: markdown
+  - type: input
+    id: version
+    attributes:
+      label: rashomon version and Node version
+      placeholder: "rashomon 0.1.0, node 22.x, macOS"
+    validations:
+      required: true

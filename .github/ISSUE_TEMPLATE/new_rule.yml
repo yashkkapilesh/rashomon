@@ -1,0 +1,24 @@
+name: New synonym, probe or provider
+description: Propose a key synonym, a sandbox probe, or a model provider
+labels: [rule]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options: [Key synonym (two words that mean the same decision), Sandbox probe, Provider]
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What does rashomon get wrong without it?
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example assumptions or build behaviour
+      render: json
+    validations:
+      required: true

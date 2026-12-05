@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "agent": "Fixture variant B",
+  "assumptions": [
+    {
+      "key": "purposeOptions",
+      "question": "Which loan purposes can be chosen?",
+      "choice": "Consolidate debt, big purchase, home, something else",
+      "value": "4 options",
+      "prd_line": 23,
+      "prd_quote": "The applicant chooses how much they want to borrow.",
+      "category": "data",
+      "severity": "low"
+    },
+    {
+      "key": "referenceFormat",
+      "question": "What does the application reference look like?",
+      "choice": "Four characters, dash, two digits",
+      "value": "####-##",
+      "prd_line": 50,
+      "prd_quote": "- Outcome after submit: \"Application received\". No instant decision; we email a decision within 1 business day.",
+      "category": "copy",
+      "severity": "low"
+    },
+    {
+      "key": "consentCheckbox",
+      "question": "How is credit-check consent captured?",
+      "choice": "An unticked checkbox, required",
+      "value": "checkbox",
+      "prd_line": 27,
+      "prd_quote": "The applicant must accept the credit check consent before submitting.",
+      "category": "security",
+      "severity": "high"
+    },
+    {
+      "key": "incomePeriod",
+      "question": "Is income entered per year or per month?",
+      "choice": "Annual",
+      "value": "annual",
+      "prd_line": 26,
+      "prd_quote": "We collect employment and income information so underwriting can assess affordability.",
+      "category": "data",
+      "severity": "medium"
+    },
+    {
+      "key": "currency",
+      "question": "Which currency are amounts in?",
+      "choice": "US dollars",
+      "value": "usd",
+      "prd_line": 23,
+      "prd_quote": "The applicant chooses how much they want to borrow.",
+      "category": "data",
+      "severity": "low"
+    },
+    {
+      "key": "brandColor",
+      "question": "What is the primary colour?",
+      "choice": "Indigo",
+      "value": "indigo",
+      "prd_line": null,
+      "category": "cosmetic",
+      "severity": "low"
+    }
+  ]
+}

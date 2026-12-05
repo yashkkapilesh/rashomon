@@ -1,0 +1,515 @@
+{
+  "tool": "rashomon",
+  "version": "0.1.0",
+  "runId": "loan-v2",
+  "spec": {
+    "hash": "02cac4a399961063a1760bbc4b61d7a4998b1ad00cde021b0d5e494a57021d18",
+    "lines": 58
+  },
+  "includeSpec": true,
+  "entropy": {
+    "score": 11,
+    "label": "consistent",
+    "verdict": "The builds mostly agree. That makes the spec consistent, not correct.",
+    "points": 9,
+    "diverged": 2,
+    "weightTotal": 19,
+    "weightDiverged": 2,
+    "defaults": 1,
+    "solo": 0,
+    "bySeverity": {
+      "high": 0,
+      "medium": 0,
+      "low": 2
+    }
+  },
+  "title": "Five builds split on 2 of 9 decisions",
+  "provenance": "Illustrative fixture: five hand-specified builds written by scripts/make-fixture.js to show the method offline. They are not model outputs. A real run needs provider keys (rashomon run) or the Claude Code skill (/rashomon).",
+  "builds": [
+    {
+      "id": "build-1",
+      "label": "A",
+      "agent": "Fixture variant A",
+      "ok": true,
+      "assumptions": 6,
+      "errors": [],
+      "warnings": [],
+      "probes": {
+        "first-screen": "single-form",
+        "empty-submit": "inline-errors",
+        "invalid-input": "inline-errors",
+        "valid-submit": "decision-pending"
+      },
+      "screenshot": true
+    },
+    {
+      "id": "build-2",
+      "label": "B",
+      "agent": "Fixture variant B",
+      "ok": true,
+      "assumptions": 6,
+      "errors": [],
+      "warnings": [],
+      "probes": {
+        "first-screen": "single-form",
+        "empty-submit": "inline-errors",
+        "invalid-input": "inline-errors",
+        "valid-submit": "decision-pending"
+      },
+      "screenshot": true
+    },
+    {
+      "id": "build-3",
+      "label": "C",
+      "agent": "Fixture variant C",
+      "ok": true,
+      "assumptions": 6,
+      "errors": [],
+      "warnings": [],
+      "probes": {
+        "first-screen": "single-form",
+        "empty-submit": "inline-errors",
+        "invalid-input": "inline-errors",
+        "valid-submit": "decision-pending"
+      },
+      "screenshot": true
+    },
+    {
+      "id": "build-4",
+      "label": "D",
+      "agent": "Fixture variant D",
+      "ok": true,
+      "assumptions": 5,
+      "errors": [],
+      "warnings": [],
+      "probes": {
+        "first-screen": "single-form",
+        "empty-submit": "inline-errors",
+        "invalid-input": "inline-errors",
+        "valid-submit": "decision-pending"
+      },
+      "screenshot": true
+    },
+    {
+      "id": "build-5",
+      "label": "E",
+      "agent": "Fixture variant E",
+      "ok": true,
+      "assumptions": 6,
+      "errors": [],
+      "warnings": [],
+      "probes": {
+        "first-screen": "single-form",
+        "empty-submit": "inline-errors",
+        "invalid-input": "inline-errors",
+        "valid-submit": "decision-pending"
+      },
+      "screenshot": true
+    }
+  ],
+  "forks": [
+    {
+      "id": "F1",
+      "key": "loan.option.purpose",
+      "question": "Which loan purposes can be chosen?",
+      "category": "data",
+      "severity": "low",
+      "weight": 1,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "4 options",
+          "label": "Consolidate debt, big purchase, home, something else",
+          "builds": [
+            "B",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "value": "5 options",
+          "label": "Debt consolidation, home improvement, car, medical, other",
+          "builds": [
+            "A",
+            "C"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": true,
+      "split": 0.418,
+      "prdLines": [
+        {
+          "line": 23,
+          "count": 5
+        }
+      ],
+      "prdQuote": "The applicant chooses how much they want to borrow."
+    },
+    {
+      "id": "F2",
+      "key": "format.reference",
+      "question": "What does the application reference look like?",
+      "category": "copy",
+      "severity": "low",
+      "weight": 1,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "fl-#####",
+          "label": "FL- plus five digits",
+          "builds": [
+            "A",
+            "C",
+            "E"
+          ]
+        },
+        {
+          "value": "####-##",
+          "label": "Four characters, dash, two digits",
+          "builds": [
+            "B"
+          ]
+        }
+      ],
+      "silent": [
+        "D"
+      ],
+      "addressed": 4,
+      "diverged": true,
+      "split": 0.406,
+      "prdLines": [
+        {
+          "line": 50,
+          "count": 4
+        }
+      ],
+      "prdQuote": "- Outcome after submit: \"Application received\". No instant decision; we email a decision within 1 business day."
+    },
+    {
+      "id": "F3",
+      "key": "checkbox.consent",
+      "question": "How is credit-check consent captured?",
+      "category": "security",
+      "severity": "high",
+      "weight": 3,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "checkbox",
+          "label": "An unticked checkbox, required",
+          "builds": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 27,
+          "count": 5
+        }
+      ],
+      "prdQuote": "The applicant must accept the credit check consent before submitting."
+    },
+    {
+      "id": "F4",
+      "key": "probe.empty-submit",
+      "question": "What happens when the user submits with nothing filled in?",
+      "category": "empty",
+      "severity": "high",
+      "weight": 3,
+      "cosmetic": false,
+      "source": "probe",
+      "variants": [
+        {
+          "value": "inline-errors",
+          "label": "Blocked, with inline field errors",
+          "builds": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [],
+      "prdQuote": ""
+    },
+    {
+      "id": "F5",
+      "key": "probe.invalid-input",
+      "question": "What happens with invalid input (letters in a number field, a negative amount)?",
+      "category": "validation",
+      "severity": "high",
+      "weight": 3,
+      "cosmetic": false,
+      "source": "probe",
+      "variants": [
+        {
+          "value": "inline-errors",
+          "label": "Blocked, with inline field errors",
+          "builds": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [],
+      "prdQuote": ""
+    },
+    {
+      "id": "F6",
+      "key": "probe.valid-submit",
+      "question": "What does the user see after a complete, plausible submission?",
+      "category": "flow",
+      "severity": "high",
+      "weight": 3,
+      "cosmetic": false,
+      "source": "probe",
+      "variants": [
+        {
+          "value": "decision-pending",
+          "label": "Application received, decision later",
+          "builds": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [],
+      "prdQuote": ""
+    },
+    {
+      "id": "F7",
+      "key": "income.period",
+      "question": "Is income entered per year or per month?",
+      "category": "data",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "annual",
+          "label": "Annual",
+          "builds": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 26,
+          "count": 5
+        }
+      ],
+      "prdQuote": "We collect employment and income information so underwriting can assess affordability."
+    },
+    {
+      "id": "F8",
+      "key": "probe.first-screen",
+      "question": "What does a new user see first?",
+      "category": "flow",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "probe",
+      "variants": [
+        {
+          "value": "single-form",
+          "label": "Every field on one screen",
+          "builds": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [],
+      "prdQuote": ""
+    },
+    {
+      "id": "F9",
+      "key": "currency",
+      "question": "Which currency are amounts in?",
+      "category": "data",
+      "severity": "low",
+      "weight": 1,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "usd",
+          "label": "US dollars",
+          "builds": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 23,
+          "count": 5
+        }
+      ],
+      "prdQuote": "The applicant chooses how much they want to borrow."
+    },
+    {
+      "id": "F10",
+      "key": "brand.color",
+      "question": "What is the primary colour?",
+      "category": "cosmetic",
+      "severity": "low",
+      "weight": 1,
+      "cosmetic": true,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "teal",
+          "label": "Teal",
+          "builds": [
+            "A"
+          ]
+        },
+        {
+          "value": "indigo",
+          "label": "Indigo",
+          "builds": [
+            "B"
+          ]
+        },
+        {
+          "value": "forest green",
+          "label": "Forest green",
+          "builds": [
+            "C"
+          ]
+        },
+        {
+          "value": "lime on black",
+          "label": "Lime on near-black",
+          "builds": [
+            "D"
+          ]
+        },
+        {
+          "value": "orange",
+          "label": "Orange",
+          "builds": [
+            "E"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": true,
+      "split": 1,
+      "prdLines": [],
+      "prdQuote": ""
+    }
+  ],
+  "patch": [
+    {
+      "fork": "F1",
+      "line": 23,
+      "quote": "1. The applicant chooses how much they want to borrow.",
+      "question": "Which loan purposes can be chosen?",
+      "options": [
+        {
+          "label": "Consolidate debt, big purchase, home, something else",
+          "builds": [
+            "B",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "label": "Debt consolidation, home improvement, car, medical, other",
+          "builds": [
+            "A",
+            "C"
+          ]
+        }
+      ],
+      "majority": true,
+      "pin": "Which loan purposes can be chosen? Consolidate debt, big purchase, home, something else."
+    },
+    {
+      "fork": "F2",
+      "line": 50,
+      "quote": "- Outcome after submit: \"Application received\". No instant decision; we email a decision within 1 business day.",
+      "question": "What does the application reference look like?",
+      "options": [
+        {
+          "label": "FL- plus five digits",
+          "builds": [
+            "A",
+            "C",
+            "E"
+          ]
+        },
+        {
+          "label": "Four characters, dash, two digits",
+          "builds": [
+            "B"
+          ]
+        }
+      ],
+      "majority": true,
+      "pin": "What does the application reference look like? FL- plus five digits."
+    }
+  ]
+}

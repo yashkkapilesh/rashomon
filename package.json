@@ -1,0 +1,52 @@
+{
+  "name": "rashomon",
+  "version": "0.1.0",
+  "description": "Same PRD, five agents, five different products. Gives one PRD to N coding agents, collects every unstated decision, probes each build in an offline sandbox, and scores Spec Entropy: how much your spec left open. Ships a ranked fork list and a PRD patch.",
+  "type": "module",
+  "bin": {
+    "rashomon": "bin/rashomon.js"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./render": "./src/render/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "skill/",
+    "examples/*.md",
+    "examples/runs/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "peerDependencies": {
+    "playwright": ">=1.40"
+  },
+  "peerDependenciesMeta": {
+    "playwright": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "lint": "node scripts/lint.js",
+    "demo": "node bin/rashomon.js demo",
+    "examples": "node scripts/build-examples.js"
+  },
+  "keywords": ["prd", "spec", "product-management", "ai-agents", "llm", "n-version-programming", "semantic-entropy", "playwright", "requirements", "ambiguity", "cli", "mcp"],
+  "author": "yashkkapilesh",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yashkkapilesh/rashomon.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yashkkapilesh/rashomon/issues"
+  },
+  "homepage": "https://github.com/yashkkapilesh/rashomon#readme"
+}

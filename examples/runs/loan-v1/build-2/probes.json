@@ -1,0 +1,14 @@
+{
+  "viewport": {
+    "width": 480,
+    "height": 720
+  },
+  "pageErrors": 0,
+  "dialogs": 0,
+  "outcomes": {
+    "first-screen": "short-step",
+    "empty-submit": "summary-error",
+    "invalid-input": "summary-error",
+    "valid-submit": "decision-approved"
+  }
+}

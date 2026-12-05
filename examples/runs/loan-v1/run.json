@@ -1,0 +1,14 @@
+{
+  "id": "loan-v1",
+  "specName": "loan-application.md",
+  "n": 5,
+  "provenance": "Illustrative fixture: five hand-specified builds written by scripts/make-fixture.js to show the method offline. They are not model outputs. A real run needs provider keys (rashomon run) or the Claude Code skill (/rashomon).",
+  "agents": [
+    "Fixture variant A",
+    "Fixture variant B",
+    "Fixture variant C",
+    "Fixture variant D",
+    "Fixture variant E"
+  ],
+  "fixture": true
+}

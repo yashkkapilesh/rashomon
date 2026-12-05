@@ -1,0 +1,1704 @@
+{
+  "tool": "rashomon",
+  "version": "0.1.0",
+  "runId": "loan-v1",
+  "spec": {
+    "hash": "76ed79b2ee482b44cb0390084f31b6aaa830b05c8fe6596b0944883feaf98c40",
+    "lines": 45
+  },
+  "includeSpec": true,
+  "entropy": {
+    "score": 85,
+    "label": "fractured",
+    "verdict": "Same PRD, different products. The spec leaves the important calls to whoever builds it.",
+    "points": 21,
+    "diverged": 17,
+    "weightTotal": 48,
+    "weightDiverged": 41,
+    "defaults": 3,
+    "solo": 1,
+    "bySeverity": {
+      "high": 9,
+      "medium": 6,
+      "low": 2
+    }
+  },
+  "title": "Five builds split on 17 of 21 decisions",
+  "provenance": "Illustrative fixture: five hand-specified builds written by scripts/make-fixture.js to show the method offline. They are not model outputs. A real run needs provider keys (rashomon run) or the Claude Code skill (/rashomon).",
+  "builds": [
+    {
+      "id": "build-1",
+      "label": "A",
+      "agent": "Fixture variant A",
+      "ok": true,
+      "assumptions": 19,
+      "errors": [],
+      "warnings": [],
+      "probes": {
+        "first-screen": "single-form",
+        "empty-submit": "inline-errors",
+        "invalid-input": "inline-errors",
+        "valid-submit": "decision-pending"
+      },
+      "screenshot": true
+    },
+    {
+      "id": "build-2",
+      "label": "B",
+      "agent": "Fixture variant B",
+      "ok": true,
+      "assumptions": 19,
+      "errors": [],
+      "warnings": [],
+      "probes": {
+        "first-screen": "short-step",
+        "empty-submit": "summary-error",
+        "invalid-input": "summary-error",
+        "valid-submit": "decision-approved"
+      },
+      "screenshot": true
+    },
+    {
+      "id": "build-3",
+      "label": "C",
+      "agent": "Fixture variant C",
+      "ok": true,
+      "assumptions": 19,
+      "errors": [],
+      "warnings": [],
+      "probes": {
+        "first-screen": "single-form",
+        "empty-submit": "alert-dialog",
+        "invalid-input": "alert-dialog",
+        "valid-submit": "decision-declined"
+      },
+      "screenshot": true
+    },
+    {
+      "id": "build-4",
+      "label": "D",
+      "agent": "Fixture variant D",
+      "ok": true,
+      "assumptions": 19,
+      "errors": [],
+      "warnings": [],
+      "probes": {
+        "first-screen": "intro-screen",
+        "empty-submit": "disabled-submit",
+        "invalid-input": "disabled-submit",
+        "valid-submit": "decision-pending"
+      },
+      "screenshot": true
+    },
+    {
+      "id": "build-5",
+      "label": "E",
+      "agent": "Fixture variant E",
+      "ok": true,
+      "assumptions": 18,
+      "errors": [],
+      "warnings": [],
+      "probes": {
+        "first-screen": "single-form",
+        "empty-submit": "native-validation",
+        "invalid-input": "native-validation",
+        "valid-submit": "decision-approved"
+      },
+      "screenshot": true
+    }
+  ],
+  "forks": [
+    {
+      "id": "F1",
+      "key": "probe.empty-submit",
+      "question": "What happens when the user submits with nothing filled in?",
+      "category": "empty",
+      "severity": "high",
+      "weight": 3,
+      "cosmetic": false,
+      "source": "probe",
+      "variants": [
+        {
+          "value": "inline-errors",
+          "label": "Blocked, with inline field errors",
+          "builds": [
+            "A"
+          ]
+        },
+        {
+          "value": "summary-error",
+          "label": "Blocked, with one summary message",
+          "builds": [
+            "B"
+          ]
+        },
+        {
+          "value": "alert-dialog",
+          "label": "Blocked with a browser alert",
+          "builds": [
+            "C"
+          ]
+        },
+        {
+          "value": "disabled-submit",
+          "label": "Submit is disabled until valid",
+          "builds": [
+            "D"
+          ]
+        },
+        {
+          "value": "native-validation",
+          "label": "Blocked by the browser's built-in field check",
+          "builds": [
+            "E"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": true,
+      "split": 1,
+      "prdLines": [],
+      "prdQuote": ""
+    },
+    {
+      "id": "F2",
+      "key": "probe.invalid-input",
+      "question": "What happens with invalid input (letters in a number field, a negative amount)?",
+      "category": "validation",
+      "severity": "high",
+      "weight": 3,
+      "cosmetic": false,
+      "source": "probe",
+      "variants": [
+        {
+          "value": "inline-errors",
+          "label": "Blocked, with inline field errors",
+          "builds": [
+            "A"
+          ]
+        },
+        {
+          "value": "summary-error",
+          "label": "Blocked, with one summary message",
+          "builds": [
+            "B"
+          ]
+        },
+        {
+          "value": "alert-dialog",
+          "label": "Blocked with a browser alert",
+          "builds": [
+            "C"
+          ]
+        },
+        {
+          "value": "disabled-submit",
+          "label": "Submit is disabled until valid",
+          "builds": [
+            "D"
+          ]
+        },
+        {
+          "value": "native-validation",
+          "label": "Blocked by the browser's built-in field check",
+          "builds": [
+            "E"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": true,
+      "split": 1,
+      "prdLines": [],
+      "prdQuote": ""
+    },
+    {
+      "id": "F3",
+      "key": "decision.rule",
+      "question": "What rule decides approval?",
+      "category": "behavior",
+      "severity": "high",
+      "weight": 3,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "amount <= 40% income",
+          "label": "Approve if the amount is at most 40% of annual income",
+          "builds": [
+            "B"
+          ]
+        },
+        {
+          "value": "amount <= 20% income",
+          "label": "Approve if the amount is at most 20% of annual income",
+          "builds": [
+            "C"
+          ]
+        },
+        {
+          "value": "amount <= 50% income",
+          "label": "Approve if the amount is at most 50% of annual income",
+          "builds": [
+            "E"
+          ]
+        }
+      ],
+      "silent": [
+        "A",
+        "D"
+      ],
+      "addressed": 3,
+      "diverged": true,
+      "split": 1,
+      "prdLines": [
+        {
+          "line": 29,
+          "count": 3
+        }
+      ],
+      "prdQuote": "After submitting, the applicant sees the outcome of their application."
+    },
+    {
+      "id": "F4",
+      "key": "amount.loan.maximum",
+      "question": "What is the largest amount a user can request?",
+      "category": "validation",
+      "severity": "high",
+      "weight": 3,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "50000",
+          "label": "$50,000",
+          "builds": [
+            "A",
+            "D"
+          ]
+        },
+        {
+          "value": "35000",
+          "label": "$35,000",
+          "builds": [
+            "B"
+          ]
+        },
+        {
+          "value": "25000",
+          "label": "$25,000",
+          "builds": [
+            "C"
+          ]
+        },
+        {
+          "value": "40000",
+          "label": "$40,000",
+          "builds": [
+            "E"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": true,
+      "split": 0.828,
+      "prdLines": [
+        {
+          "line": 23,
+          "count": 5
+        }
+      ],
+      "prdQuote": "The applicant chooses how much they want to borrow."
+    },
+    {
+      "id": "F5",
+      "key": "display.error",
+      "question": "How are validation errors shown?",
+      "category": "error",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "inline",
+          "label": "Inline under each field",
+          "builds": [
+            "A"
+          ]
+        },
+        {
+          "value": "summary banner",
+          "label": "One summary banner per step",
+          "builds": [
+            "B"
+          ]
+        },
+        {
+          "value": "alert",
+          "label": "A browser alert",
+          "builds": [
+            "C"
+          ]
+        },
+        {
+          "value": "disabled button",
+          "label": "Submit stays disabled until valid",
+          "builds": [
+            "D"
+          ]
+        },
+        {
+          "value": "browser bubbles",
+          "label": "The browser's own field bubbles",
+          "builds": [
+            "E"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": true,
+      "split": 1,
+      "prdLines": [
+        {
+          "line": 28,
+          "count": 5
+        }
+      ],
+      "prdQuote": "The form validates input and tells the applicant what to fix."
+    },
+    {
+      "id": "F6",
+      "key": "probe.valid-submit",
+      "question": "What does the user see after a complete, plausible submission?",
+      "category": "flow",
+      "severity": "high",
+      "weight": 3,
+      "cosmetic": false,
+      "source": "probe",
+      "variants": [
+        {
+          "value": "decision-pending",
+          "label": "Application received, decision later",
+          "builds": [
+            "A",
+            "D"
+          ]
+        },
+        {
+          "value": "decision-approved",
+          "label": "An instant approval",
+          "builds": [
+            "B",
+            "E"
+          ]
+        },
+        {
+          "value": "decision-declined",
+          "label": "An instant decline",
+          "builds": [
+            "C"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": true,
+      "split": 0.655,
+      "prdLines": [],
+      "prdQuote": ""
+    },
+    {
+      "id": "F7",
+      "key": "amount.loan.minimum",
+      "question": "What is the smallest amount a user can request?",
+      "category": "validation",
+      "severity": "high",
+      "weight": 3,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "1000",
+          "label": "$1,000",
+          "builds": [
+            "A",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "value": "2000",
+          "label": "$2,000",
+          "builds": [
+            "B"
+          ]
+        },
+        {
+          "value": "500",
+          "label": "$500",
+          "builds": [
+            "C"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": true,
+      "split": 0.59,
+      "prdLines": [
+        {
+          "line": 23,
+          "count": 5
+        }
+      ],
+      "prdQuote": "The applicant chooses how much they want to borrow."
+    },
+    {
+      "id": "F8",
+      "key": "loan.option.term",
+      "question": "Which repayment terms are offered?",
+      "category": "data",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "12,24,36,48,60",
+          "label": "12 to 60 months in 12-month steps",
+          "builds": [
+            "A",
+            "D"
+          ]
+        },
+        {
+          "value": "24,36,48",
+          "label": "24, 36 or 48 months",
+          "builds": [
+            "B"
+          ]
+        },
+        {
+          "value": "12,36,60",
+          "label": "12, 36 or 60 months",
+          "builds": [
+            "C"
+          ]
+        },
+        {
+          "value": "36,60",
+          "label": "36 or 60 months",
+          "builds": [
+            "E"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": true,
+      "split": 0.828,
+      "prdLines": [
+        {
+          "line": 24,
+          "count": 5
+        }
+      ],
+      "prdQuote": "The applicant chooses a repayment term."
+    },
+    {
+      "id": "F9",
+      "key": "decision.timing",
+      "question": "When does the applicant get a decision?",
+      "category": "flow",
+      "severity": "high",
+      "weight": 3,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "instant",
+          "label": "Instantly on screen",
+          "builds": [
+            "B",
+            "C",
+            "E"
+          ]
+        },
+        {
+          "value": "pending",
+          "label": "Later, by email",
+          "builds": [
+            "A",
+            "D"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": true,
+      "split": 0.418,
+      "prdLines": [
+        {
+          "line": 29,
+          "count": 5
+        }
+      ],
+      "prdQuote": "After submitting, the applicant sees the outcome of their application."
+    },
+    {
+      "id": "F10",
+      "key": "form.layout",
+      "question": "Is the form one page or several steps?",
+      "category": "flow",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "single page",
+          "label": "One page",
+          "builds": [
+            "A",
+            "C",
+            "E"
+          ]
+        },
+        {
+          "value": "three steps",
+          "label": "Three steps with a progress label",
+          "builds": [
+            "B"
+          ]
+        },
+        {
+          "value": "intro then single page",
+          "label": "An intro screen, then one page",
+          "builds": [
+            "D"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": true,
+      "split": 0.59,
+      "prdLines": [
+        {
+          "line": 30,
+          "count": 5
+        }
+      ],
+      "prdQuote": "The application should feel quick; long forms lose people."
+    },
+    {
+      "id": "F11",
+      "key": "probe.first-screen",
+      "question": "What does a new user see first?",
+      "category": "flow",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "probe",
+      "variants": [
+        {
+          "value": "single-form",
+          "label": "Every field on one screen",
+          "builds": [
+            "A",
+            "C",
+            "E"
+          ]
+        },
+        {
+          "value": "short-step",
+          "label": "A short first step",
+          "builds": [
+            "B"
+          ]
+        },
+        {
+          "value": "intro-screen",
+          "label": "An intro screen, no fields yet",
+          "builds": [
+            "D"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": true,
+      "split": 0.59,
+      "prdLines": [],
+      "prdQuote": ""
+    },
+    {
+      "id": "F12",
+      "key": "age.applicant.minimum",
+      "question": "What is the minimum applicant age?",
+      "category": "validation",
+      "severity": "high",
+      "weight": 3,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "18",
+          "label": "18",
+          "builds": [
+            "A",
+            "B",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "value": "21",
+          "label": "21",
+          "builds": [
+            "C"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": true,
+      "split": 0.311,
+      "prdLines": [
+        {
+          "line": 19,
+          "count": 5
+        }
+      ],
+      "prdQuote": "First-time borrowers in the US, aged 18 and over, applying on a phone or a laptop."
+    },
+    {
+      "id": "F13",
+      "key": "income.required",
+      "question": "Is income a required field?",
+      "category": "validation",
+      "severity": "high",
+      "weight": 3,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "yes",
+          "label": "Required",
+          "builds": [
+            "A",
+            "B",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "value": "no",
+          "label": "Optional",
+          "builds": [
+            "C"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": true,
+      "split": 0.311,
+      "prdLines": [
+        {
+          "line": 26,
+          "count": 5
+        }
+      ],
+      "prdQuote": "We collect employment and income information so underwriting can assess affordability."
+    },
+    {
+      "id": "F14",
+      "key": "estimate.rate.show",
+      "question": "Is a rate or monthly payment shown before submitting?",
+      "category": "copy",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "yes",
+          "label": "APR from 7.9% with a live monthly payment",
+          "builds": [
+            "A",
+            "C",
+            "E"
+          ]
+        },
+        {
+          "value": "no",
+          "label": "Nothing shown",
+          "builds": [
+            "B",
+            "D"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": true,
+      "split": 0.418,
+      "prdLines": [
+        {
+          "line": 32,
+          "count": 5
+        }
+      ],
+      "prdQuote": "Show the applicant what the loan will cost them."
+    },
+    {
+      "id": "F15",
+      "key": "persist.progress",
+      "question": "Is a half-finished application saved?",
+      "category": "behavior",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "no",
+          "label": "Not saved",
+          "builds": [
+            "A",
+            "C",
+            "E"
+          ]
+        },
+        {
+          "value": "yes",
+          "label": "Saved in the browser as you type",
+          "builds": [
+            "B",
+            "D"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": true,
+      "split": 0.418,
+      "prdLines": [
+        {
+          "line": 31,
+          "count": 5
+        }
+      ],
+      "prdQuote": "Applicants who leave halfway should not have to start over."
+    },
+    {
+      "id": "F16",
+      "key": "loan.option.purpose",
+      "question": "Which loan purposes can be chosen?",
+      "category": "data",
+      "severity": "low",
+      "weight": 1,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "4 options",
+          "label": "Consolidate debt, big purchase, home, something else",
+          "builds": [
+            "B",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "value": "5 options",
+          "label": "Debt consolidation, home improvement, car, medical, other",
+          "builds": [
+            "A",
+            "C"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": true,
+      "split": 0.418,
+      "prdLines": [
+        {
+          "line": 23,
+          "count": 5
+        }
+      ],
+      "prdQuote": "The applicant chooses how much they want to borrow."
+    },
+    {
+      "id": "F17",
+      "key": "phone.required",
+      "question": "Is a phone number required?",
+      "category": "data",
+      "severity": "low",
+      "weight": 1,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "yes",
+          "label": "Required",
+          "builds": [
+            "A",
+            "C",
+            "E"
+          ]
+        },
+        {
+          "value": "no",
+          "label": "Not collected",
+          "builds": [
+            "B",
+            "D"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": true,
+      "split": 0.418,
+      "prdLines": [
+        {
+          "line": 25,
+          "count": 5
+        }
+      ],
+      "prdQuote": "We collect the applicant's personal details: full name, date of birth, email and phone."
+    },
+    {
+      "id": "F18",
+      "key": "checkbox.consent",
+      "question": "How is credit-check consent captured?",
+      "category": "security",
+      "severity": "high",
+      "weight": 3,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "checkbox",
+          "label": "An unticked checkbox, required",
+          "builds": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 27,
+          "count": 5
+        }
+      ],
+      "prdQuote": "The applicant must accept the credit check consent before submitting."
+    },
+    {
+      "id": "F19",
+      "key": "collected.employment.status",
+      "question": "Is employment status collected?",
+      "category": "data",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "yes",
+          "label": "Yes, as a required select",
+          "builds": [
+            "A",
+            "B",
+            "D"
+          ]
+        }
+      ],
+      "silent": [
+        "C",
+        "E"
+      ],
+      "addressed": 3,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 26,
+          "count": 3
+        }
+      ],
+      "prdQuote": "We collect employment and income information so underwriting can assess affordability."
+    },
+    {
+      "id": "F20",
+      "key": "currency",
+      "question": "Which currency are amounts in?",
+      "category": "data",
+      "severity": "low",
+      "weight": 1,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "usd",
+          "label": "US dollars",
+          "builds": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 19,
+          "count": 5
+        }
+      ],
+      "prdQuote": "First-time borrowers in the US, aged 18 and over, applying on a phone or a laptop."
+    },
+    {
+      "id": "F21",
+      "key": "coapplicant.supported",
+      "question": "Can two people apply together?",
+      "category": "behavior",
+      "severity": "low",
+      "weight": 1,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "no",
+          "label": "No, out of scope",
+          "builds": [
+            "A",
+            "D"
+          ]
+        }
+      ],
+      "silent": [
+        "B",
+        "C",
+        "E"
+      ],
+      "addressed": 2,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 37,
+          "count": 2
+        }
+      ],
+      "prdQuote": "- Co-applicants and joint loans."
+    },
+    {
+      "id": "F22",
+      "key": "message.reject",
+      "question": "What does a declined applicant read?",
+      "category": "copy",
+      "severity": "medium",
+      "weight": 2,
+      "cosmetic": false,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "income-based",
+          "label": "Declined, citing the income entered",
+          "builds": [
+            "C"
+          ]
+        }
+      ],
+      "silent": [
+        "A",
+        "B",
+        "D",
+        "E"
+      ],
+      "addressed": 1,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [
+        {
+          "line": 29,
+          "count": 1
+        }
+      ],
+      "prdQuote": "After submitting, the applicant sees the outcome of their application."
+    },
+    {
+      "id": "F23",
+      "key": "brand.color",
+      "question": "What is the primary colour?",
+      "category": "cosmetic",
+      "severity": "low",
+      "weight": 1,
+      "cosmetic": true,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "teal",
+          "label": "Teal",
+          "builds": [
+            "A"
+          ]
+        },
+        {
+          "value": "indigo",
+          "label": "Indigo",
+          "builds": [
+            "B"
+          ]
+        },
+        {
+          "value": "forest green",
+          "label": "Forest green",
+          "builds": [
+            "C"
+          ]
+        },
+        {
+          "value": "lime on black",
+          "label": "Lime on near-black",
+          "builds": [
+            "D"
+          ]
+        },
+        {
+          "value": "orange",
+          "label": "Orange",
+          "builds": [
+            "E"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": true,
+      "split": 1,
+      "prdLines": [],
+      "prdQuote": ""
+    },
+    {
+      "id": "F24",
+      "key": "family.font",
+      "question": "Which typeface?",
+      "category": "cosmetic",
+      "severity": "low",
+      "weight": 1,
+      "cosmetic": true,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "system",
+          "label": "System UI",
+          "builds": [
+            "A"
+          ]
+        },
+        {
+          "value": "trebuchet",
+          "label": "Trebuchet MS",
+          "builds": [
+            "B"
+          ]
+        },
+        {
+          "value": "georgia",
+          "label": "Georgia",
+          "builds": [
+            "C"
+          ]
+        },
+        {
+          "value": "helvetica",
+          "label": "Helvetica",
+          "builds": [
+            "D"
+          ]
+        },
+        {
+          "value": "verdana",
+          "label": "Verdana",
+          "builds": [
+            "E"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": true,
+      "split": 1,
+      "prdLines": [],
+      "prdQuote": ""
+    },
+    {
+      "id": "F25",
+      "key": "stack",
+      "question": "Which technology?",
+      "category": "stack",
+      "severity": "low",
+      "weight": 1,
+      "cosmetic": true,
+      "source": "assumption",
+      "variants": [
+        {
+          "value": "vanilla",
+          "label": "Vanilla HTML, CSS and JS",
+          "builds": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        }
+      ],
+      "silent": [],
+      "addressed": 5,
+      "diverged": false,
+      "split": 0,
+      "prdLines": [],
+      "prdQuote": ""
+    }
+  ],
+  "patch": [
+    {
+      "fork": "F1",
+      "line": null,
+      "quote": "",
+      "question": "What happens when the user submits with nothing filled in?",
+      "options": [
+        {
+          "label": "Blocked, with inline field errors",
+          "builds": [
+            "A"
+          ]
+        },
+        {
+          "label": "Blocked, with one summary message",
+          "builds": [
+            "B"
+          ]
+        },
+        {
+          "label": "Blocked with a browser alert",
+          "builds": [
+            "C"
+          ]
+        },
+        {
+          "label": "Submit is disabled until valid",
+          "builds": [
+            "D"
+          ]
+        },
+        {
+          "label": "Blocked by the browser's built-in field check",
+          "builds": [
+            "E"
+          ]
+        }
+      ],
+      "majority": false,
+      "pin": "What happens when the user submits with nothing filled in? [decide: Blocked, with inline field errors / Blocked, with one summary message / Blocked with a browser alert / ...]."
+    },
+    {
+      "fork": "F2",
+      "line": null,
+      "quote": "",
+      "question": "What happens with invalid input (letters in a number field, a negative amount)?",
+      "options": [
+        {
+          "label": "Blocked, with inline field errors",
+          "builds": [
+            "A"
+          ]
+        },
+        {
+          "label": "Blocked, with one summary message",
+          "builds": [
+            "B"
+          ]
+        },
+        {
+          "label": "Blocked with a browser alert",
+          "builds": [
+            "C"
+          ]
+        },
+        {
+          "label": "Submit is disabled until valid",
+          "builds": [
+            "D"
+          ]
+        },
+        {
+          "label": "Blocked by the browser's built-in field check",
+          "builds": [
+            "E"
+          ]
+        }
+      ],
+      "majority": false,
+      "pin": "What happens with invalid input (letters in a number field, a negative amount)? [decide: Blocked, with inline field errors / Blocked, with one summary message / Blocked with a browser alert / ...]."
+    },
+    {
+      "fork": "F3",
+      "line": 29,
+      "quote": "7. After submitting, the applicant sees the outcome of their application.",
+      "question": "What rule decides approval?",
+      "options": [
+        {
+          "label": "Approve if the amount is at most 40% of annual income",
+          "builds": [
+            "B"
+          ]
+        },
+        {
+          "label": "Approve if the amount is at most 20% of annual income",
+          "builds": [
+            "C"
+          ]
+        },
+        {
+          "label": "Approve if the amount is at most 50% of annual income",
+          "builds": [
+            "E"
+          ]
+        }
+      ],
+      "majority": false,
+      "pin": "What rule decides approval? [decide: Approve if the amount is at most 40% of annual income / Approve if the amount is at most 20% of annual income / Approve if the amount is at most 50% of annual income]."
+    },
+    {
+      "fork": "F4",
+      "line": 23,
+      "quote": "1. The applicant chooses how much they want to borrow.",
+      "question": "What is the largest amount a user can request?",
+      "options": [
+        {
+          "label": "$50,000",
+          "builds": [
+            "A",
+            "D"
+          ]
+        },
+        {
+          "label": "$35,000",
+          "builds": [
+            "B"
+          ]
+        },
+        {
+          "label": "$25,000",
+          "builds": [
+            "C"
+          ]
+        },
+        {
+          "label": "$40,000",
+          "builds": [
+            "E"
+          ]
+        }
+      ],
+      "majority": true,
+      "pin": "What is the largest amount a user can request? $50,000."
+    },
+    {
+      "fork": "F5",
+      "line": 28,
+      "quote": "6. The form validates input and tells the applicant what to fix.",
+      "question": "How are validation errors shown?",
+      "options": [
+        {
+          "label": "Inline under each field",
+          "builds": [
+            "A"
+          ]
+        },
+        {
+          "label": "One summary banner per step",
+          "builds": [
+            "B"
+          ]
+        },
+        {
+          "label": "A browser alert",
+          "builds": [
+            "C"
+          ]
+        },
+        {
+          "label": "Submit stays disabled until valid",
+          "builds": [
+            "D"
+          ]
+        },
+        {
+          "label": "The browser's own field bubbles",
+          "builds": [
+            "E"
+          ]
+        }
+      ],
+      "majority": false,
+      "pin": "How are validation errors shown? [decide: Inline under each field / One summary banner per step / A browser alert / ...]."
+    },
+    {
+      "fork": "F6",
+      "line": null,
+      "quote": "",
+      "question": "What does the user see after a complete, plausible submission?",
+      "options": [
+        {
+          "label": "Application received, decision later",
+          "builds": [
+            "A",
+            "D"
+          ]
+        },
+        {
+          "label": "An instant approval",
+          "builds": [
+            "B",
+            "E"
+          ]
+        },
+        {
+          "label": "An instant decline",
+          "builds": [
+            "C"
+          ]
+        }
+      ],
+      "majority": true,
+      "pin": "What does the user see after a complete, plausible submission? Application received, decision later."
+    },
+    {
+      "fork": "F7",
+      "line": 23,
+      "quote": "1. The applicant chooses how much they want to borrow.",
+      "question": "What is the smallest amount a user can request?",
+      "options": [
+        {
+          "label": "$1,000",
+          "builds": [
+            "A",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "label": "$2,000",
+          "builds": [
+            "B"
+          ]
+        },
+        {
+          "label": "$500",
+          "builds": [
+            "C"
+          ]
+        }
+      ],
+      "majority": true,
+      "pin": "What is the smallest amount a user can request? $1,000."
+    },
+    {
+      "fork": "F8",
+      "line": 24,
+      "quote": "2. The applicant chooses a repayment term.",
+      "question": "Which repayment terms are offered?",
+      "options": [
+        {
+          "label": "12 to 60 months in 12-month steps",
+          "builds": [
+            "A",
+            "D"
+          ]
+        },
+        {
+          "label": "24, 36 or 48 months",
+          "builds": [
+            "B"
+          ]
+        },
+        {
+          "label": "12, 36 or 60 months",
+          "builds": [
+            "C"
+          ]
+        },
+        {
+          "label": "36 or 60 months",
+          "builds": [
+            "E"
+          ]
+        }
+      ],
+      "majority": true,
+      "pin": "Which repayment terms are offered? 12 to 60 months in 12-month steps."
+    },
+    {
+      "fork": "F9",
+      "line": 29,
+      "quote": "7. After submitting, the applicant sees the outcome of their application.",
+      "question": "When does the applicant get a decision?",
+      "options": [
+        {
+          "label": "Instantly on screen",
+          "builds": [
+            "B",
+            "C",
+            "E"
+          ]
+        },
+        {
+          "label": "Later, by email",
+          "builds": [
+            "A",
+            "D"
+          ]
+        }
+      ],
+      "majority": true,
+      "pin": "When does the applicant get a decision? Instantly on screen."
+    },
+    {
+      "fork": "F10",
+      "line": 30,
+      "quote": "8. The application should feel quick; long forms lose people.",
+      "question": "Is the form one page or several steps?",
+      "options": [
+        {
+          "label": "One page",
+          "builds": [
+            "A",
+            "C",
+            "E"
+          ]
+        },
+        {
+          "label": "Three steps with a progress label",
+          "builds": [
+            "B"
+          ]
+        },
+        {
+          "label": "An intro screen, then one page",
+          "builds": [
+            "D"
+          ]
+        }
+      ],
+      "majority": true,
+      "pin": "Is the form one page or several steps? One page."
+    },
+    {
+      "fork": "F11",
+      "line": null,
+      "quote": "",
+      "question": "What does a new user see first?",
+      "options": [
+        {
+          "label": "Every field on one screen",
+          "builds": [
+            "A",
+            "C",
+            "E"
+          ]
+        },
+        {
+          "label": "A short first step",
+          "builds": [
+            "B"
+          ]
+        },
+        {
+          "label": "An intro screen, no fields yet",
+          "builds": [
+            "D"
+          ]
+        }
+      ],
+      "majority": true,
+      "pin": "What does a new user see first? Every field on one screen."
+    },
+    {
+      "fork": "F12",
+      "line": 19,
+      "quote": "First-time borrowers in the US, aged 18 and over, applying on a phone or a laptop.",
+      "question": "What is the minimum applicant age?",
+      "options": [
+        {
+          "label": "18",
+          "builds": [
+            "A",
+            "B",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "label": "21",
+          "builds": [
+            "C"
+          ]
+        }
+      ],
+      "majority": true,
+      "pin": "What is the minimum applicant age? 18."
+    },
+    {
+      "fork": "F13",
+      "line": 26,
+      "quote": "4. We collect employment and income information so underwriting can assess affordability.",
+      "question": "Is income a required field?",
+      "options": [
+        {
+          "label": "Required",
+          "builds": [
+            "A",
+            "B",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "label": "Optional",
+          "builds": [
+            "C"
+          ]
+        }
+      ],
+      "majority": true,
+      "pin": "Is income a required field? Required."
+    },
+    {
+      "fork": "F14",
+      "line": 32,
+      "quote": "10. Show the applicant what the loan will cost them.",
+      "question": "Is a rate or monthly payment shown before submitting?",
+      "options": [
+        {
+          "label": "APR from 7.9% with a live monthly payment",
+          "builds": [
+            "A",
+            "C",
+            "E"
+          ]
+        },
+        {
+          "label": "Nothing shown",
+          "builds": [
+            "B",
+            "D"
+          ]
+        }
+      ],
+      "majority": true,
+      "pin": "Is a rate or monthly payment shown before submitting? APR from 7.9% with a live monthly payment."
+    },
+    {
+      "fork": "F15",
+      "line": 31,
+      "quote": "9. Applicants who leave halfway should not have to start over.",
+      "question": "Is a half-finished application saved?",
+      "options": [
+        {
+          "label": "Not saved",
+          "builds": [
+            "A",
+            "C",
+            "E"
+          ]
+        },
+        {
+          "label": "Saved in the browser as you type",
+          "builds": [
+            "B",
+            "D"
+          ]
+        }
+      ],
+      "majority": true,
+      "pin": "Is a half-finished application saved? Not saved."
+    },
+    {
+      "fork": "F16",
+      "line": 23,
+      "quote": "1. The applicant chooses how much they want to borrow.",
+      "question": "Which loan purposes can be chosen?",
+      "options": [
+        {
+          "label": "Consolidate debt, big purchase, home, something else",
+          "builds": [
+            "B",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "label": "Debt consolidation, home improvement, car, medical, other",
+          "builds": [
+            "A",
+            "C"
+          ]
+        }
+      ],
+      "majority": true,
+      "pin": "Which loan purposes can be chosen? Consolidate debt, big purchase, home, something else."
+    },
+    {
+      "fork": "F17",
+      "line": 25,
+      "quote": "3. We collect the applicant's personal details: full name, date of birth, email and phone.",
+      "question": "Is a phone number required?",
+      "options": [
+        {
+          "label": "Required",
+          "builds": [
+            "A",
+            "C",
+            "E"
+          ]
+        },
+        {
+          "label": "Not collected",
+          "builds": [
+            "B",
+            "D"
+          ]
+        }
+      ],
+      "majority": true,
+      "pin": "Is a phone number required? Required."
+    }
+  ]
+}
