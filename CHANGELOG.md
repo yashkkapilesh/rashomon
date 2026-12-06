@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Add expandable witness screenshots, section navigation, accessible comparison tables, and clearer mobile captions.
+- Make agreed decision links open complete details and preserve full variant descriptions.
+- Clarify the real-run share card and illustrative report screenshot in the README.
+
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [0.1.0] - 2026-12-05

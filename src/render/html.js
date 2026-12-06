@@ -1,3 +1,4 @@
+import { enhanceHtml } from './presentation.js';
 // Self-contained HTML report. No scripts; strict CSP; every string escaped.
 import { esc, clip } from '../util.js';
 import { fontFaces, SANS, MONO } from './fonts.js';
@@ -97,7 +98,25 @@ footer{border-top:1px solid var(--rule);margin-top:56px;padding:24px 0 40px;font
 footer p{margin:0 0 4px}
 footer b{color:var(--ink);font-weight:700}
 @media (max-width:760px){.fig{padding:0 20px}.fig .n{font-size:34px}.cols{grid-template-columns:minmax(0,1fr)}.fork{grid-template-columns:minmax(0,1fr)}.fork .fid{font-size:16px}}
-@media (max-width:520px){.strip{grid-template-columns:repeat(3,minmax(0,1fr))}.frame figcaption span{display:none}.figs .fig:not(.hero){flex:1 1 40%;padding:0 0 0 16px;border-left:1px solid var(--frule)}.figs .fig.hero{flex:1 1 100%}.fig.hero{border-left:0}}
+@media (max-width:520px){.strip{grid-template-columns:repeat(3,minmax(0,1fr))}.frame figcaption span{white-space:normal;overflow-wrap:anywhere}.figs .fig:not(.hero){flex:1 1 40%;padding:0 0 0 16px;border-left:1px solid var(--frule)}.figs .fig.hero{flex:1 1 100%}.fig.hero{border-left:0}}
+
+/* Inspect each witness without scripts or changing the offline report contract. */
+.strip{display:flex;overflow-x:auto;gap:16px;padding-bottom:16px;scroll-snap-type:x proximity}
+.frame{flex:1 0 170px;max-width:220px;scroll-snap-align:start}
+.frame:has(.witness-preview[open]){flex-basis:min(85vw,600px);max-width:600px}
+.witness-preview summary{list-style:none;cursor:zoom-in;border:1px solid var(--frule);border-radius:4px;overflow:hidden}
+.witness-preview summary::-webkit-details-marker{display:none}
+.witness-preview[open] summary{cursor:zoom-out}
+.witness-preview[open] .pic{aspect-ratio:auto}
+.witness-preview[open] .pic img{height:auto}
+.preview-control{display:flex;align-items:center;min-height:44px;padding:8px 12px;background:var(--field);color:var(--onf);font-size:13px}
+.preview-note{font-size:13px;line-height:1.5;color:var(--onf2);margin:10px 0 0}
+.frame figcaption{align-items:flex-start}.frame figcaption span{white-space:normal;overflow-wrap:anywhere}
+.scroll:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.fork .c{overflow-wrap:anywhere}.fork li{grid-template-columns:minmax(0,1fr) auto}
+@media(max-width:520px){.frame{flex-basis:72vw;max-width:300px}.fork li{grid-template-columns:1fr;gap:4px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+@media print{.strip{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible}.frame{max-width:none}.witness-preview .pic{aspect-ratio:auto}.witness-preview img{height:auto}.preview-control,.preview-note{display:none}.fork{break-inside:avoid}}
 `;
 
 /**
@@ -135,7 +154,7 @@ function forkDetail(r, f) {
         : 'No build cited a PRD line.';
   const quote = r.includeSpec && f.prdQuote ? `<blockquote>${esc(f.prdQuote)}</blockquote>` : '';
   const vs = f.variants
-    .map((v, i) => `<li class="${i === 0 && v.builds.length > 1 ? 'top' : ''}"><span class="c">${esc(clip(v.label, 160))}</span><span class="w">${esc(v.builds.join(' '))}</span></li>`)
+    .map((v, i) => `<li class="${i === 0 && v.builds.length > 1 ? 'top' : ''}"><span class="c">${esc(v.label)}</span><span class="w">${esc(v.builds.join(' '))}</span></li>`)
     .join('');
   const sil = f.silent.length ? `<li><span class="c" style="color:var(--ink2)">Not addressed</span><span class="w">${esc(f.silent.join(' '))}</span></li>` : '';
   const p = r.patch.find((x) => x.fork === f.id);
@@ -148,7 +167,7 @@ function forkDetail(r, f) {
  * @param {{generatedNote?: string}} [o]
  * @returns {string}
  */
-export function renderHtml(r, o = {}) {
+function rawRenderHtml(r, o = {}) {
   const e = r.entropy;
   const builds = r.builds.filter((b) => b.ok);
   const letters = builds.map((b) => b.label);
@@ -169,7 +188,10 @@ export function renderHtml(r, o = {}) {
   const frames = builds
     .map((b) => {
       const pic = /^data:image\/(png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(b.shot) ? `<img src="${b.shot}" alt="Screenshot of build ${esc(b.label)}">` : `<span class="ph" aria-hidden="true">${esc(b.label)}</span>`;
-      return `<figure class="frame"><div class="pic">${pic}</div><figcaption><b>${esc(b.label)}</b><span>${esc(b.agent || b.id)}</span></figcaption></figure>`;
+      const preview = pic.startsWith('<img')
+        ? `<details class="witness-preview"><summary><span class="pic">${pic}</span><span class="preview-control">Inspect build ${esc(b.label)}</span></summary><p class="preview-note">Full recorded screenshot. Scroll horizontally to compare other builds.</p></details>`
+        : `<div class="pic">${pic}</div>`;
+      return `<figure class="frame">${preview}<figcaption><b>${esc(b.label)}</b><span>${esc(b.agent || b.id)}</span></figcaption></figure>`;
     })
     .join('');
 
@@ -189,7 +211,7 @@ export function renderHtml(r, o = {}) {
     .join('');
 
   const testimony = rows
-    ? `<div class="scroll"><table class="testimony"><thead><tr><th class="q"></th>${builds.map((b) => `<th scope="col">Witness ${esc(b.label)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div><p class="key"><span><i class="s"></i>most common answer</span><span><i class="d"></i>a different answer</span><span><i class="x"></i>did not address it</span></p>`
+    ? `<div class="scroll" role="region" aria-label="Build decision comparison" tabindex="0"><table class="testimony"><thead><tr><th class="q"></th>${builds.map((b) => `<th scope="col">Witness ${esc(b.label)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div><p class="key"><span><i class="s"></i>most common answer</span><span><i class="d"></i>a different answer</span><span><i class="x"></i>did not address it</span></p>`
     : '<p class="note">No diverging testimony.</p>';
 
   const forkRows = points
@@ -249,7 +271,7 @@ ${testimony}
 <div class="scroll"><table class="forks"><thead><tr><th>Fork</th><th>Decision</th><th>Split</th><th class="r">Builds</th><th>Severity</th><th>PRD</th></tr></thead><tbody>${forkRows}</tbody></table></div>
 <h2>What each build decided</h2>
 <p class="note">${r.includeSpec ? 'PRD sentences are quoted because this report was rendered with spec text included.' : 'PRD text is left out of this report by default; line numbers point into your copy. Render with --include-spec to quote it.'}</p>
-${diverged.map((f) => forkDetail(r, f)).join('')}
+${points.map((f) => forkDetail(r, f)).join('')}
 ${patch}
 <div class="cols">
 <section><h2>Left to defaults</h2><p class="note">Styling and stack choices. They differ, and that is fine; they are not counted.</p>${defaultsList}</section>
@@ -264,3 +286,5 @@ ${patch}
 </html>
 `;
 }
+
+export function renderHtml(r, o = {}) { return enhanceHtml(rawRenderHtml(r, o)); }
