@@ -1,0 +1,17 @@
+{
+  "id": "rashomon",
+  "type": "tool",
+  "category": "requirements-specs",
+  "title": "Rashomon",
+  "summary": "See what your PRD left open.",
+  "useCase": "Compare independent AI-built prototypes from the same PRD to find diverging product decisions, inspect their evidence, and pin the missing choices.",
+  "output": "A Spec Entropy score, ranked decision forks, a PRD patch, screenshots, and HTML, Markdown, JSON and share-card outputs. Agreement measures consistency, not product quality.",
+  "platform": "Node CLI / MCP / Claude Code skill",
+  "helpers": [],
+  "rank": -100,
+  "image": "assets/tools/rashomon-900.webp",
+  "imageAlt": "One emerald glass source plate branches into five differently faceted prisms.",
+  "repository": "https://github.com/yashkkapilesh/rashomon",
+  "download": "downloads/tools/rashomon-source.zip",
+  "page": "resources/rashomon.html"
+}

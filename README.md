@@ -12,7 +12,7 @@ Same PRD. Five agents. Five different products. Here is what you forgot to decid
 
 Each agent builds the PRD alone as one HTML/JS file and lists every decision the spec did not make in `assumptions.json`, with the PRD line that caused it. Playwright screenshots each build and probes it offline (empty submit, invalid input, a full valid submission). rashomon groups the answers into **decision forks** (the question, the variants, which builds took which path, the PRD sentence responsible) and scores **Spec Entropy**, 0 to 100: the severity-weighted share of decision points where the builds diverged. You get a ranked fork list and a PRD patch that pins each fork. Pin them, rebuild, and the score drops.
 
-The images above come from the bundled **illustrative fixture**, not from a model run. See [How the demo was produced](#how-the-demo-was-produced).
+The share card above is from the recorded **real run**: five independent Claude Code subagent builds from one model family. The HTML report screenshot is from the bundled **illustrative fixture**, not from a model run. See [A real run](#a-real-run) and [How the demo was produced](#how-the-demo-was-produced).
 
 ## What's new
 
